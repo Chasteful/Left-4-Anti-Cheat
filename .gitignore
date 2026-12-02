@@ -1,0 +1,27 @@
+# build output
+/target/
+/dist/
+/ext/l4ac_mm/dist/
+/web/dist/
+node_modules/
+
+# generated docs (built by `xtask build` / `pnpm build:arch`)
+/docs/architecture/
+
+# SDK sources pulled by `xtask deps` (pinned by configs.toml)
+/sdks/
+
+# runtime output
+*.jsonl
+*.log
+logs/
+suspects.jsonl
+
+# local editor / OS noise
+.vs/
+*.user
+*.suo
+Thumbs.db
+.DS_Store
+
+compile_commands.json

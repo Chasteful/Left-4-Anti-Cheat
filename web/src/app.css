@@ -1,0 +1,55 @@
+:root {
+  color-scheme: dark;
+  --bg: #0f1216;
+  --bg-raised: #161b21;
+  --bg-sunken: #0b0e11;
+  --line: #242c35;
+  --line-soft: #1b222a;
+  --text: #d7dde3;
+  --text-dim: #7f8c99;
+  --accent: #8fd0ff;
+  --ok: #9be59b;
+  --warn: #e8d68a;
+  --bad: #ff8f8f;
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+button,
+select {
+  font: inherit;
+  background: var(--bg-raised);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 2px 6px;
+}
+
+button:hover {
+  border-color: var(--accent);
+}
+
+.k {
+  color: var(--text-dim);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}

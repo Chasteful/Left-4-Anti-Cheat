@@ -1,0 +1,32 @@
+# Build settings for L4AC. Read by `cargo run -p xtask`; every key is optional
+# and has a built-in default (the values below ARE the defaults).
+
+[sdk]
+# Where the Source engine SDKs live. Relative paths resolve against this repo.
+# `cargo run -p xtask -- deps` clones what is missing into here.
+dir = "sdks"
+
+# Half-Life 2 SDK for Left 4 Dead 2 (branch "l4d2", pinned commit).
+hl2sdk_rev = "ee978cde412bb8720453f1f89e5748ec1449a4b3"
+
+# MetaMod:Source, pinned to the commit the extension is compiled against.
+# Plugin API 17. Do NOT bump this without also porting the hooks: newer
+# MetaMod releases (API 18) reject this plugin at load time.
+metamod_rev = "406383afe6bc1d85b0280337dffccaf720f9f4b1"
+
+[build]
+# MSVC target for the MetaMod extension. Left 4 Dead 2 (source 2007 branch) is
+# a 32-bit game: the DLL must be 32-bit or the server crashes on load.
+arch = "x86"
+
+# Extra include directories for the C++ compile, appended to the built-in list.
+extra_includes = []
+
+# Extra .lib files to link the extension against.
+extra_libs = []
+
+[package]
+# Folder name produced under dist/ by `cargo run -p xtask -- package`.
+name = "l4ac"
+# Files copied from the repo root into the package.
+include = ["README.md", "LICENSE", "docs/learning-path.md"]

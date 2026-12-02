@@ -1,0 +1,54 @@
+{
+  // target/ grows to a few hundred MB of debug artifacts nobody needs.
+  // Builds go through `xtask` (target/release only); rust-analyzer just reads
+  // metadata, so it is told not to compile anything on save.
+  "rust-analyzer.check.command": "clippy",
+  "rust-analyzer.checkOnSave": false,
+  "rust-analyzer.cargo.buildScripts.enable": false,
+  "rust-analyzer.cargo.targetDir": true,
+  "rust-analyzer.files.excludeDirs": ["sdks", "ext/l4ac_mm/dist", "dist"],
+
+  "files.exclude": {
+    "**/node_modules": true,
+    "/sdks": true,
+    "/target": true,
+    "/dist": true
+  },
+  "search.exclude": {
+    "**/node_modules": true,
+    "/sdks": true,
+    "/target": true,
+    "/dist": true,
+    "**/pnpm-lock.yaml": true,
+    "**/Cargo.lock": true
+  },
+
+  // The engine headers live under sdks/, so C/C++ cannot find them on its own.
+  // `cargo run -p xtask -- ide` writes compile_commands.json with the exact
+  // include list cl.exe gets; the paths below keep IntelliSense useful even
+  // before that file exists.
+  "C_Cpp.default.cppStandard": "c++17",
+  "C_Cpp.default.intelliSenseMode": "windows-msvc-x86",
+  "C_Cpp.default.compileCommands": "${workspaceFolder}/compile_commands.json",
+  "C_Cpp.default.includePath": [
+    "${workspaceFolder}/ext/l4ac_mm/src",
+    "${workspaceFolder}/sdks/metamod/public",
+    "${workspaceFolder}/sdks/metamod/core",
+    "${workspaceFolder}/sdks/metamod/core/sourcehook",
+    "${workspaceFolder}/sdks/hl2sdk-l4d2/public",
+    "${workspaceFolder}/sdks/hl2sdk-l4d2/public/engine",
+    "${workspaceFolder}/sdks/hl2sdk-l4d2/public/mathlib",
+    "${workspaceFolder}/sdks/hl2sdk-l4d2/public/vstdlib",
+    "${workspaceFolder}/sdks/hl2sdk-l4d2/public/tier0",
+    "${workspaceFolder}/sdks/hl2sdk-l4d2/public/tier1",
+    "${workspaceFolder}/sdks/hl2sdk-l4d2/public/game/server",
+    "${workspaceFolder}/sdks/hl2sdk-l4d2/game/shared",
+    "${workspaceFolder}/sdks/hl2sdk-l4d2/common"
+  ],
+
+  "svelte.enable-ts-plugin": true,
+  "typescript.tsdk": "web/node_modules/typescript/lib",
+  "[rust]": { "editor.formatOnSave": true },
+  "[cpp]": { "editor.tabSize": 4 },
+  "[svelte]": { "editor.defaultFormatter": "svelte.svelte-vscode" }
+}

@@ -1,0 +1,7 @@
+﻿{
+  "name": "normal_commands_case_001",
+  "category": "network",
+  "description": "Two thousand ordinary usercmd events: the network rules must stay quiet even though a movement rule fires once.",
+  "absent": ["CMD_RATE", "CMD_BURST", "CMD_FLOOD", "CMD_SEQ", "CONN_FLOOD"],
+  "vl": { "1": 1 }
+}

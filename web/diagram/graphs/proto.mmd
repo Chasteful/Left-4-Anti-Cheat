@@ -1,0 +1,23 @@
+sequenceDiagram
+  autonumber
+  participant E as 引擎线程<br/>l4ac_mm.dll
+  participant S as Shm 环 1 MiB
+  participant R as Rust 读环循环<br/>每 20 ms 轮询
+  participant D as Detector + Policy
+  participant C as Cmd 环 64 KiB
+
+  E->>S: Write(type, slot, tick, steamid, 文本负载)
+  Note over S: 先写完记录体 → MemoryBarrier<br/>→ 最后才推进 write_pos
+  R->>S: 读 write_pos
+  loop write_pos > read_pos
+    R->>S: 复制一条记录（可跨环尾，分两段拷贝）
+    R->>R: 校验 size 必须 ≥32、8 字节对齐、≤64 KiB
+  end
+  R->>S: 每 500 ms 写 consumer_heartbeat
+  R->>D: on_event(type, slot, text)
+  D-->>R: Alert 列表（每条 1 VL）
+  D->>C: 达到 kick_vl → push "kick slot reason"
+  R->>S: 推进 read_pos
+  E->>C: 每个 GameFrame 调 MacPollCommands(4)
+  C-->>E: 解析动词 notice / kick / kickmsg / ban / unban / reload / raw
+  E->>E: IClient Disconnect，玩家看到 "L4AC"

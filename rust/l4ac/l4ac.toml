@@ -1,0 +1,39 @@
+# L4AC detection process configuration.
+# Every value here is optional; what you see is the built-in default.
+# Read once at startup. A relative path is resolved against the working directory.
+# The release package ships a copy next to l4ac.exe with paths already set.
+
+[punish]
+# Total violation level (VL) at which a player is silently removed.
+# The check that pushes the counter over the line is the one credited for the kick.
+kick_vl = 60
+
+# Text the kicked player sees in the disconnect dialog. No reason is ever shown and
+# nothing is announced in chat, so a cheater cannot learn which check fired.
+notice = "L4AC"
+
+# Also write the player into bans.txt (permanent blacklist) when the kick fires.
+# Off by default: bans are a manual decision (mac_banid, or POST /api/ban).
+ban_on_kick = false
+
+[paths]
+# The blacklist the extension enforces in ClientConnect. Leave it empty and the
+# extension uses <gamedir>\addons\l4ac\bans.txt instead.
+bans_file = ""
+# One JSON line per kick, for the operator's review.
+suspects_file = "suspects.jsonl"
+
+[reasons]
+# Human readable text for each check; goes into the log / suspects file, never
+# to the player. Keys are the check names shown in the WebUI.
+AIM_SNAP = "aim snap without mouse input"
+AIMLOCK = "aim lock onto an unseen player"
+CMD_SEQ = "usercmd sequence regression"
+MOVE_SPOOF = "movement beyond the engine clamp"
+CMD_RATE = "usercmd rate above tick rate"
+CMD_BURST = "oversized usercmd packets"
+CMD_FLOOD = "client command flood"
+CONN_FLOOD = "connection flood from one address"
+DUCK_DELAY = "duck delay bypass bit"
+FIRE_RATE = "fire rate above weapon limit"
+TELEPORT = "position jump between samples"

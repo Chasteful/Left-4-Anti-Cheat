@@ -1,0 +1,8 @@
+﻿{
+  "name": "move_spoof_case_001",
+  "category": "movement",
+  "description": "Three usercmd move vectors beyond the engine clamp (events 1400-1560 of the labelled capture): one MOVE_SPOOF per command.",
+  "expected": { "MOVE_SPOOF": 3 },
+  "absent": ["TELEPORT", "SPEED_HACK"],
+  "vl": { "1": 3 }
+}

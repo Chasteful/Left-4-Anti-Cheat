@@ -1,0 +1,100 @@
+//! The shared-memory protocol is defined twice: once in C++ (the extension) and
+//! once in Rust (the daemon). Both sides are checked in, so a silent drift is a
+//! real risk: bump one constant and the ring quietly stops being readable.
+//!
+//! These tests read the C++ headers and the Rust module and refuse to pass if
+//! the numbers disagree. They do not need a compiler or a server, so they run
+//! in the normal `cargo test` pass.
+
+use std::path::PathBuf;
+
+const SHM_H: &str = include_str!("../../../ext/l4ac_mm/src/mac_shm.h");
+const CMD_H: &str = include_str!("../../../ext/l4ac_mm/src/mac_cmd.h");
+
+fn repo_root() -> PathBuf {
+    // CARGO_MANIFEST_DIR is rust/l4ac; the workspace root is two levels up.
+    PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .parent()
+        .and_then(|p| p.parent())
+        .expect("rust/l4ac lives two levels below the repo root")
+        .to_path_buf()
+}
+
+#[test]
+fn shm_header_agrees_with_the_rust_side() {
+    // Magic names the protocol; if it changes the two sides cannot attach.
+    assert!(SHM_H.contains("MAC_SHM_MAGIC = 0x3143414Du"), "C++ magic\n{SHM_H}");
+    assert!(SHM_H.contains("MAC_SHM_VERSION = 1"), "C++ version\n{SHM_H}");
+    assert!(
+        SHM_H.contains("MAC_SHM_DATA_OFFSET = 4096"),
+        "ring data must start at 4096"
+    );
+    assert!(SHM_H.contains("sizeof(MacEvHeader) == 32"), "record header size");
+    assert!(SHM_H.contains("Local\\\\L4AC_Shm_v1"), "mapping name");
+    // The writer drops a payload above 0x10000; the decoder must agree or a
+    // legal record would be refused as corrupt.
+    assert!(SHM_H.contains("payload_len > 0x10000u"), "payload cap");
+
+    // The Rust decoder's view of the same layout.
+    assert_eq!(l4ac::ipc::EV_HEADER, 32);
+    assert_eq!(l4ac::ipc::SHM_MAGIC, 0x3143_414D);
+    assert_eq!(l4ac::ipc::DATA_OFFSET, 4096);
+    assert_eq!(l4ac::ipc::MAX_PAYLOAD, 0x10000);
+}
+
+#[test]
+fn command_header_agrees_with_the_rust_side() {
+    assert!(CMD_H.contains("MAC_CMD_MAGIC    0x31434D43u"));
+    assert!(CMD_H.contains("MAC_CMD_VERSION  1u"));
+    assert!(CMD_H.contains("MAC_CMD_HDR      64u"));
+    assert!(CMD_H.contains("MAC_CMD_MAX_REC  1024u"));
+    assert!(CMD_H.contains("Local\\\\L4AC_Cmd_v1"));
+    assert_eq!(l4ac::cmd::HEADER, 64);
+    assert_eq!(l4ac::cmd::MAX_REC, 1024);
+}
+
+/// The event type numbers are shared by three languages of code (engine log,
+/// Rust detector, replay recorder); a renumbering would silently disable rules.
+#[test]
+fn event_type_numbers_are_pinned() {
+    let expected = [
+        ("MAC_EV_HEARTBEAT", 1),
+        ("MAC_EV_CLIENT_COMMAND", 2),
+        ("MAC_EV_LEVEL_INIT", 3),
+        ("MAC_EV_SERVER_ACTIVATE", 4),
+        ("MAC_EV_PLAYER_CONNECT", 5),
+        ("MAC_EV_PLAYER_DISCONNECT", 6),
+        ("MAC_EV_LOG", 7),
+        ("MAC_EV_USERCMD_BATCH", 8),
+        ("MAC_EV_USERCMD", 9),
+        ("MAC_EV_PLAYER_INFO", 10),
+        ("MAC_EV_PLAYER_EYE", 11),
+    ];
+    for (name, value) in expected {
+        let needle = format!("{name} = {value}");
+        assert!(SHM_H.contains(&needle), "mac_shm.h is missing `{needle}`");
+    }
+    assert_eq!(l4ac::detector::EV_USERCMD, 9);
+    assert_eq!(l4ac::detector::EV_PLAYER_EYE, 11);
+}
+
+/// A replay of a recorded session must survive the checker being built from
+/// this checkout, not a copy of the fixtures: the manifests are checked in and
+/// the recordings they name must be there too.
+#[test]
+fn replay_fixtures_are_present_and_pass() {
+    let root = repo_root().join("tests").join("replay");
+    assert!(root.is_dir(), "missing replay root: {}", root.display());
+    let cases = l4ac::replay::load_cases(&root).expect("load replay cases");
+    assert!(!cases.is_empty(), "no replay cases under {}", root.display());
+    let weights = std::collections::HashMap::new();
+    let mut failures = Vec::new();
+    for case in &cases {
+        let result = l4ac::replay::run_case(case, &weights, false)
+            .unwrap_or_else(|e| panic!("case {} could not run: {e}", case.name));
+        if !result.ok {
+            failures.push(format!("{}\n    - {}", result.line(), result.failures.join("\n    - ")));
+        }
+    }
+    assert!(failures.is_empty(), "replay regressions:\n{}", failures.join("\n"));
+}

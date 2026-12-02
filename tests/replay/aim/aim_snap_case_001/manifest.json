@@ -1,0 +1,8 @@
+﻿{
+  "name": "aim_snap_case_001",
+  "category": "aim",
+  "description": "Goal-view snap onto an enemy with no mouse input, cut from the labelled 2026-11-29 capture (events 2200-2440). Two AIM_SNAP alerts, one per snap.",
+  "expected": { "AIM_SNAP": 2 },
+  "absent": ["AIMLOCK", "AIM_AT_FIRE"],
+  "vl": { "1": 2 }
+}

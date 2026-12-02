@@ -1,0 +1,12 @@
+﻿{
+  "name": "normal_play_case_001",
+  "category": "gameplay",
+  "description": "Three thousand events of ordinary play from the labelled capture (events 12500-15500): no rule fires at all.",
+  "expected": {
+    "AIM_SNAP": false, "AIMLOCK": false, "AIM_AT_FIRE": false,
+    "MOVE_SPOOF": false, "TELEPORT": false, "SPEED_HACK": false,
+    "CMD_RATE": false, "CMD_BURST": false, "CMD_FLOOD": false,
+    "CMD_SEQ": false, "FIRE_RATE": false, "CONN_FLOOD": false
+  },
+  "vl": { "1": 0 }
+}

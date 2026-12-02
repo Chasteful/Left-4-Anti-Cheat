@@ -1,0 +1,19 @@
+flowchart TB
+  A["一条原始记录<br/>type / slot / text"] --> B{"LEVEL_INIT 或<br/>SERVER_ACTIVATE?"}
+  B -->|"是"| B1["全部规则 reset()<br/>丢弃角度与序列基线"]
+  B -->|"否"| C{"PLAYER_INFO?"}
+  C -->|"是"| C1{"该 slot 第一次出现?"}
+  C1 -->|"是"| C2["joined = now<br/>开始 5 秒出生保护"]
+  C1 -->|"否"| C3["忽略（不续期，否则永远不会被判定）"]
+  C -->|"否"| D{"出生保护未满 5 秒?"}
+  D -->|"是"| D1["只记录，不判定"]
+  D -->|"否"| E{"PLAYER_DISCONNECT?"}
+  E -->|"是"| E1["发 DISCONNECT 记录<br/>删掉该 slot 的分数与全部规则状态"]
+  E -->|"否"| F["组装 World<br/>其他玩家的 5 Hz 眼位（1.5 s 内有效）"]
+  F --> G["依次调用每条 Check 的 observe()"]
+  G --> H{"返回 Some(细节)?"}
+  H -->|"否"| H1["下一条规则"]
+  H -->|"是"| I["score += weight(规则名)<br/>默认权重全部是 1"]
+  I --> J{"score ≥ kick_vl ?<br/>默认 60"}
+  J -->|"否"| K["进 WebUI / 标准输出 ALERT 行"]
+  J -->|"是"| L["policy 记下已踢（同一 slot 不重复踢）<br/>推 kick 命令到 Cmd 环"]

@@ -1,0 +1,15 @@
+[package]
+name = "l4ac"
+version = "0.0.1"
+edition = "2021"
+description = "L4AC detection process: reads the engine's shared-memory ring and applies the check set"
+publish = false
+
+[lib]
+name = "l4ac"
+path = "src/lib.rs"
+
+[dependencies]
+axum = { version = "0.7", default-features = false, features = ["http1", "tokio", "query"] }
+tokio = { version = "1", features = ["rt-multi-thread", "net", "time", "sync"] }
+tower-http = { version = "0.6", default-features = false, features = ["fs"] }

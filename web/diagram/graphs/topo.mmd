@@ -1,0 +1,37 @@
+flowchart TB
+  subgraph GAME["L4D2 服务器进程 srcds.exe（或客户端 play 的 listen server）"]
+    MM["MetaMod:Source 2.0.0-git1345"]
+    EXT["l4ac_mm.dll<br/>C++ MetaMod 扩展<br/>9 个 SourceHook + 4 个控制台命令"]
+    ENGINE["引擎 / GameDLL<br/>GameFrame · ProcessUsercmds · ClientCommand"]
+    MM -->|"加载"| EXT
+    EXT <-->|"挂钩子 / 读接口"| ENGINE
+  end
+
+  SHM[("共享内存 Local L4AC_Shm_v1<br/>1 MiB 环形队列<br/>引擎 → 检测")]
+  CMD[("共享内存 Local L4AC_Cmd_v1<br/>64 KiB 环形队列<br/>检测 → 引擎")]
+
+  EXT -->|"每帧写事件"| SHM
+  CMD -->|"每帧最多读 4 条命令"| EXT
+
+  subgraph DET["l4ac.exe（Rust，独立进程，无依赖库）"]
+    READER["main.rs<br/>20 ms 轮询读环"]
+    DETC["detector.rs + checks/<br/>12 条规则"]
+    POL["policy.rs<br/>阈值 / 封禁 / 原因文案"]
+    WEB["web.rs<br/>Axum HTTP :8090"]
+    READER --> DETC
+    DETC --> POL
+  end
+
+  SHM -->|"读事件"| READER
+  POL -->|"达到阈值 push kick"| CMD
+
+  UI["Svelte WebUI<br/>http://127.0.0.1:8090<br/>400 ms 轮询 /api/feed"]
+  REC[["session.jsonl<br/>原始事件录像，可用 --replay 复盘"]]
+  SUS[["suspects.jsonl<br/>每次踢人一行"]]
+  BANS[["bans.txt<br/>SteamID 永久黑名单"]]
+
+  WEB <--> UI
+  READER --> REC
+  POL --> SUS
+  POL <-->|"ban / unban 写回"| BANS
+  EXT -->|"ClientConnect 时查"| BANS

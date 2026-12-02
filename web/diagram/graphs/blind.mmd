@@ -1,0 +1,16 @@
+flowchart TB
+  P1["客户端发来的 usercmd"] -->|"能看到"| R1["角度 + 鼠标增量<br/>AIM_SNAP / AIMLOCK / AIM_AT_FIRE"]
+  P1 -->|"能看到"| R2["指令号 + tick<br/>CMD_SEQ / CMD_RATE / CMD_BURST"]
+  P1 -->|"能看到"| R3["移动输入<br/>MOVE_SPOOF"]
+  P1 -->|"能看到"| R4["开火按键上升沿<br/>FIRE_RATE"]
+  P2["ClientCommand 文本"] -->|"能看到"| R5["频率<br/>CMD_FLOOD"]
+  P3["服务器眼位采样 5 Hz"] -->|"能看到"| R6["位移 / 速度<br/>TELEPORT / SPEED_HACK"]
+  P4["连接事件"] -->|"能看到"| R7["同地址重连<br/>CONN_FLOOD"]
+
+  X1["客户端读内存 / 透视 / 雷达"] -.->|"服务器看不到"| Z1["盲区 1：没有 VAC"]
+  X2["先自己把准心转过去<br/>再静默自瞄"] -.->|"md 可以伪造"| Z2["盲区 2：鼠标增量是客户端填的"]
+  X3["服务器不跑移动判定"] -.->|"不产生异常 usercmd"| Z3["盲区 3：只信服务器采样"]
+  X4["每帧只改一点点角度"] -.->|"低于 20 / 30 度阈值"| Z4["盲区 4：阈值是固定值"]
+
+  classDef blind fill:#3a2430,stroke:#a05070,color:#f0d0dc
+  class Z1,Z2,Z3,Z4 blind

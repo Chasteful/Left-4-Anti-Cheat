@@ -1,0 +1,90 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "xtask: doctor",
+      "type": "shell",
+      "command": "cargo",
+      "args": ["run", "-p", "xtask", "--", "doctor"],
+      "problemMatcher": [],
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "xtask: build",
+      "type": "shell",
+      "command": "cargo",
+      "args": ["run", "-p", "xtask", "--", "build"],
+      "problemMatcher": ["$rustc"],
+      "group": { "kind": "build", "isDefault": true },
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "xtask: build --force",
+      "type": "shell",
+      "command": "cargo",
+      "args": ["run", "-p", "xtask", "--", "build", "--force"],
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "xtask: build (web only)",
+      "type": "shell",
+      "command": "cargo",
+      "args": ["run", "-p", "xtask", "--", "build", "--web-only"],
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "xtask: build (cpp only)",
+      "type": "shell",
+      "command": "cargo",
+      "args": ["run", "-p", "xtask", "--", "build", "--cpp-only"],
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "xtask: test",
+      "type": "shell",
+      "command": "cargo",
+      "args": ["run", "-p", "xtask", "--", "test"],
+      "problemMatcher": [],
+      "group": "test",
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "xtask: package",
+      "type": "shell",
+      "command": "cargo",
+      "args": ["run", "-p", "xtask", "--", "package"],
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "xtask: deps (pinned SDKs)",
+      "type": "shell",
+      "command": "cargo",
+      "args": ["run", "-p", "xtask", "--", "deps"],
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "web: dev server",
+      "type": "shell",
+      "command": "node",
+      "args": ["node_modules/vite/bin/vite.js", "dev"],
+      "options": { "cwd": "${workspaceFolder}/web" },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    },
+    {
+      "label": "detector: replay latest session",
+      "type": "shell",
+      "command": "target/release/l4ac.exe",
+      "args": ["--replay", "session.jsonl"],
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" }
+    }
+  ]
+}

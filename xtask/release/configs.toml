@@ -1,0 +1,34 @@
+# L4AC detection process configuration.
+# This file ships next to the exe: the detector, the WebUI and this config all
+# live in /. Edit and restart the process to apply. The WebUI's Config
+# panel changes the same values live (without writing them back here).
+
+[punish]
+# Total violation level at which a player is silently removed.
+kick_vl = 60
+
+# What the kicked player sees. Never the reason, never in chat.
+notice = "L4AC"
+
+# Also blacklist permanently on kick (manual by default).
+ban_on_kick = false
+
+[paths]
+# Blacklist enforced by the extension in ClientConnect. Empty = the extension
+# uses <game>/left4dead2/addons/Left4AntiCheat/bans.txt, which is the usual layout.
+bans_file = ""
+# One JSON line per kick.
+suspects_file = "suspects.jsonl"
+
+[reasons]
+AIM_SNAP = "aim snap without mouse input"
+AIMLOCK = "aim lock onto an unseen player"
+CMD_SEQ = "usercmd sequence regression"
+MOVE_SPOOF = "movement beyond the engine clamp"
+CMD_RATE = "usercmd rate above tick rate"
+CMD_BURST = "oversized usercmd packets"
+CMD_FLOOD = "client command flood"
+CONN_FLOOD = "connection flood from one address"
+DUCK_DELAY = "duck delay bypass bit"
+FIRE_RATE = "fire rate above weapon limit"
+TELEPORT = "position jump between samples"

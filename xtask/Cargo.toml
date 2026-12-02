@@ -1,0 +1,9 @@
+[package]
+name = "xtask"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# Deliberately dependency-free: every dependency is one more thing a fresh
+# clone has to download before it can build anything.
+[dependencies]
