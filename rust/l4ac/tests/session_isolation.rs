@@ -6,7 +6,9 @@
 //!
 //! The fixture is a 600 event window cut from a real 2026-11-29 capture, around
 //! the moment the occupant of slot 1 disconnects and the next connection is
-//! given the same seat. It is used as recorded: nothing is hand-written.
+//! given the same seat. It is used as recorded: nothing is hand-written. The
+//! capture stays local (real steam ids, `*.jsonl` is ignored), so these tests
+//! skip when it is not installed and run strictly when it is.
 
 use std::path::PathBuf;
 
@@ -23,8 +25,22 @@ fn fixture() -> PathBuf {
 }
 
 /// Replays the fixture and returns the detector plus the ordered session events.
-fn replay_fixture() -> (Detector, Vec<(SessionPhase, u32, SessionId)>, Vec<l4ac::detector::Alert>) {
-    let capture = l4ac::replay::load_session(&fixture()).expect("load reconnect fixture");
+/// `None` means the local capture is not installed; the caller skips.
+fn replay_fixture() -> Option<(
+    Detector,
+    Vec<(SessionPhase, u32, SessionId)>,
+    Vec<l4ac::detector::Alert>,
+)> {
+    let path = fixture();
+    if !path.is_file() {
+        eprintln!(
+            "skipped: {} is not installed (recordings are local-only; \
+             see tests/replay/README.md)",
+            path.display()
+        );
+        return None;
+    }
+    let capture = l4ac::replay::load_session(&path).expect("load reconnect fixture");
     let mut det = Detector::new(1.0 / 30.0);
     det.disable_grace();
     let mut sessions = Vec::new();
@@ -41,7 +57,7 @@ fn replay_fixture() -> (Detector, Vec<(SessionPhase, u32, SessionId)>, Vec<l4ac:
             sessions.push((s.phase, s.slot, s.session));
         }
     }
-    (det, sessions, alerts)
+    Some((det, sessions, alerts))
 }
 
 #[test]
@@ -69,7 +85,9 @@ fn a_truncated_capture_line_is_reported_not_hidden() {
 
 #[test]
 fn a_reconnect_on_the_same_slot_starts_a_fresh_session() {
-    let (det, sessions, _alerts) = replay_fixture();
+    let Some((det, sessions, _alerts)) = replay_fixture() else {
+        return;
+    };
     let begins: Vec<_> = sessions
         .iter()
         .filter(|(p, slot, _)| *p == SessionPhase::Begin && *slot == 1)
@@ -97,7 +115,9 @@ fn a_reconnect_on_the_same_slot_starts_a_fresh_session() {
 
 #[test]
 fn the_new_occupant_does_not_inherit_the_old_score() {
-    let (det, _sessions, alerts) = replay_fixture();
+    let Some((det, _sessions, alerts)) = replay_fixture() else {
+        return;
+    };
     // The previous occupant earned VL before disconnecting (movement spoofing
     // in the recorded capture), and the reconnect resets the seat to zero.
     assert!(alerts.iter().any(|a| a.rule == "MOVE_SPOOF" && a.slot == 1));
@@ -106,7 +126,9 @@ fn the_new_occupant_does_not_inherit_the_old_score() {
 
 #[test]
 fn a_command_from_the_new_session_only_earns_its_own_score() {
-    let (mut det, _sessions, _alerts) = replay_fixture();
+    let Some((mut det, _sessions, _alerts)) = replay_fixture() else {
+        return;
+    };
     let last_t = 600_000;
     det.on_event_at(
         l4ac::detector::EV_USERCMD,
@@ -124,7 +146,9 @@ fn a_command_from_the_new_session_only_earns_its_own_score() {
 
 #[test]
 fn the_alert_carries_the_session_that_caused_it() {
-    let (_det, sessions, alerts) = replay_fixture();
+    let Some((_det, sessions, alerts)) = replay_fixture() else {
+        return;
+    };
     let ids: Vec<SessionId> = sessions
         .iter()
         .filter(|(p, slot, _)| *p == SessionPhase::Begin && *slot == 1)

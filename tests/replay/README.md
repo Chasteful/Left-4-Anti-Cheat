@@ -6,6 +6,12 @@ stream it names (`session.jsonl` by default). `cargo run -p xtask -- test` and
 engine, so a rule change, a weight change, or a clock change that alters a
 verdict shows up as a FAIL with the expected and observed numbers.
 
+The manifests are committed; the recordings are **not**. Sessions come from real
+servers and carry real steam ids, so they stay on the machine that captured
+them. A checkout without any recording skips the replay test with a message; as
+soon as one recording is installed the corpus is strict again — a case whose
+`session` file is missing is an error, never a pass.
+
 ```
 tests/replay/
   aim/          view-angle rules (AIM_SNAP, AIMLOCK, AIM_AT_FIRE)
@@ -43,10 +49,13 @@ the detector, so a case passes or fails identically on a fast or a loaded
 machine. Cases are also hermetic with respect to configuration: `--replay-dir`
 starts from the built-in default weights and applies only the case's own
 `weights`, so editing the live `configs.toml` (or the WebUI) cannot change a
-regression verdict. A case whose `session` file is missing is an error, never a
-pass.
+regression verdict.
 
-## Provenance of the checked-in recordings
+## Installing the local corpus
+
+The recordings ship with the source captures, not with git. Drop a slice in
+place with:
+
 ```
 node tests/replay/slice_session.mjs --input <capture.jsonl> \
     --start <event index> --length <events> --out <case>/session.jsonl
@@ -59,9 +68,8 @@ node tests/replay/slice_session.mjs --input <capture.jsonl> \
 | `network/normal_commands_case_001` | events 12482–14482 | ordinary command flow: no network rule fires |
 | `gameplay/normal_play_case_001` | events 12500–15500 | three thousand events of ordinary play: nothing fires |
 
-The source captures are not in the repository (they are large and belong to the
-server operator). The checked-in slices are trimmed to the events each case
-needs; the `t` field is rebased so a slice starts at zero.
+The slices are trimmed to the events each case needs; `slice_session.mjs`
+rebases the `t` field so a slice starts at zero.
 
 ## Adding a case
 

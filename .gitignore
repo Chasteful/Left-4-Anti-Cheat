@@ -11,7 +11,8 @@ node_modules/
 # SDK sources pulled by `xtask deps` (pinned by configs.toml)
 /sdks/
 
-# runtime output
+# runtime output, including the local test corpus under tests/ (real captures
+# belong to the server operator and are never committed)
 *.jsonl
 *.log
 logs/

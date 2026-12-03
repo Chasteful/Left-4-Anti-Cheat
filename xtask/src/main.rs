@@ -417,6 +417,30 @@ fn walk_mtime(dir: &Path) -> u64 {
     acc
 }
 
+/// True when a replay corpus has at least one recording (`*.jsonl`). The
+/// recordings are local-only, so a checkout can legitimately have manifests
+/// with no sessions next to them.
+fn has_recordings(dir: &Path) -> bool {
+    let Ok(rd) = fs::read_dir(dir) else {
+        return false;
+    };
+    for e in rd.flatten() {
+        let p = e.path();
+        if p.is_dir() {
+            if has_recordings(&p) {
+                return true;
+            }
+        } else if p
+            .extension()
+            .and_then(|e| e.to_str())
+            .is_some_and(|e| e.eq_ignore_ascii_case("jsonl"))
+        {
+            return true;
+        }
+    }
+    false
+}
+
 fn is_stale(output: &Path, inputs: &[PathBuf]) -> bool {
     if !output.is_file() {
         return true;
@@ -1272,14 +1296,17 @@ fn cmd_test(args: &[String]) -> R<()> {
         &repo.root,
     )?;
 
-    // Every checked-in replay case must still reach the verdict it was recorded
+    // Every installed replay case must still reach the verdict it was recorded
     // with: a rule, weight or timing change that flips one of them is a
-    // regression on a real capture, not a matter of taste.
+    // regression on a real capture, not a matter of taste. The recordings are
+    // local-only, so a tree without them simply has nothing to replay.
     let cases = repo.root.join("tests/replay");
     let exe = repo.root.join("target/release/l4ac.exe");
     if cases.is_dir() {
         if !exe.is_file() {
             warn("detector not built; run `cargo run -p xtask -- build` first");
+        } else if !has_recordings(&cases) {
+            warn("no local replay recordings under tests/replay; skipping (the corpus is local-only)");
         } else {
             step("replay regression cases");
             let out = run(&exe, &["--replay-dir", &cases.to_string_lossy()])?;
