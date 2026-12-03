@@ -157,7 +157,7 @@ Reviewed both directions of both rings. Findings, in severity order:
 4. **Stale ring after a producer exit.** Nothing told the consumer the producer
    had gone; frozen counters looked like a quiet server, and a restarted extension
    resumed numbering while the detector still held the old sessions. *Fixed*:
-   `MacShm::Shutdown()` zeroes heartbeat and pid on unload; the reader treats
+   `L4acShm::Shutdown()` zeroes heartbeat and pid on unload; the reader treats
    `pid == 0` or a heartbeat older than 5 s as stale, closes every session,
    resyncs and flags `stale` in `/api/feed`.
 5. **A consumer restart replayed stale records** because it inherited `read_pos`.
@@ -174,7 +174,7 @@ Reviewed both directions of both rings. Findings, in severity order:
    is part of `/api/feed`'s server block.
 9. **Ring geometry was undocumented.** The version stays 1 (the layout did not
    change), the reader rejects a different version with an explicit message, and
-   `mac_shm.h` documents that a layout change must bump `MAC_SHM_VERSION` on both
+   `l4ac_shm.h` documents that a layout change must bump `l4ac_shm_VERSION` on both
    sides.
 10. **The pop-window guard rejected every pending window** (found during the live
     listen-server run, see E2). `Poll` treated the unsigned `r - w` underflow of the
@@ -220,10 +220,10 @@ that was not run.
   capture line is reported, not hidden; a real reconnect produces two sessions; the
   new occupant does not inherit the old score; a command from the new session earns
   only its own score; an alert names the session that caused it.
-* IPC layout (`rust/l4ac/tests/ipc_layout.rs`): `mac_shm.h` and the Rust reader
+* IPC layout (`rust/l4ac/tests/ipc_layout.rs`): `l4ac_shm.h` and the Rust reader
   agree on magic, version, header size, data offset, event-header size, mapping
-  name and payload cap; `mac_cmd.h` and the Rust producer agree on magic, version,
-  header size and record cap; the `MAC_EV_*` numbers are pinned; every replay case
+  name and payload cap; `l4ac_cmd.h` and the Rust producer agree on magic, version,
+  header size and record cap; the `L4AC_EV_*` numbers are pinned; every replay case
   passes.
 * IPC decoder (unit in `ipc.rs`): record round-trip, wrapped header and payload,
   zero/misaligned lengths, beyond-capacity lengths, NUL-trimmed text, geometry
@@ -260,7 +260,7 @@ console for that.
 
 Two defects were found by this run and fixed before delivery:
 
-1. **Ring pop window guard (consumer).** `mac_cmd.h::Poll` rejected a pending
+1. **Ring pop window guard (consumer).** `l4ac_cmd.h::Poll` rejected a pending
    window whenever `r - w > CAP`; for the normal case `w > r` the unsigned
    subtraction underflows and the check is always true, so every command was
    dropped as "corrupt" (`cmd-trace: positions give up w=80 r=72`) while

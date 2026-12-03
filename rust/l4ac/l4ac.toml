@@ -13,7 +13,7 @@ kick_vl = 60
 notice = "L4AC"
 
 # Also write the player into bans.txt (permanent blacklist) when the kick fires.
-# Off by default: bans are a manual decision (mac_banid, or POST /api/ban).
+# Off by default: bans are a manual decision (l4ac_banid, or POST /api/ban).
 ban_on_kick = false
 
 [paths]

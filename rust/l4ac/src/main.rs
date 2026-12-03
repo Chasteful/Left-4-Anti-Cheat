@@ -26,7 +26,7 @@ use l4ac::web::{self, AppState, PolicyState, WeightsState};
 const MAP_NAME: &str = "Local\\L4AC_Shm_v1";
 
 /// The mapping name actually used. `L4AC_SHM_NAME` (matching the extension's
-/// override in mac_shm.h) lets a test server run beside a live one without
+/// override in l4ac_shm.h) lets a test server run beside a live one without
 /// either of them touching the other's ring; unset keeps the protocol name.
 fn map_name() -> String {
     match std::env::var("L4AC_SHM_NAME") {

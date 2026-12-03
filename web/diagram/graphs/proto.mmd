@@ -18,6 +18,6 @@ sequenceDiagram
   D-->>R: Alert 列表（每条 1 VL）
   D->>C: 达到 kick_vl → push "kick slot reason"
   R->>S: 推进 read_pos
-  E->>C: 每个 GameFrame 调 MacPollCommands(4)
+  E->>C: 每个 GameFrame 调 L4acPollCommands(4)
   C-->>E: 解析动词 notice / kick / kickmsg / ban / unban / reload / raw
   E->>E: IClient Disconnect，玩家看到 "L4AC"

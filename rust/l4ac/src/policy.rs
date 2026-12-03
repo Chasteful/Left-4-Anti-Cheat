@@ -2,7 +2,7 @@
 //!
 //! The operator asked for silent detection: no chat warning, no angle set-back,
 //! no hint about which check fired. A player who reaches `kick_vl` is removed
-//! and recorded; permanent bans stay manual (console `mac_banid`, or the HTTP
+//! and recorded; permanent bans stay manual (console `l4ac_banid`, or the HTTP
 //! API later) unless `ban_on_kick` is enabled.
 //!
 //! The kick reason is the check whose flag *crossed the threshold* -- the last

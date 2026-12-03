@@ -8,8 +8,8 @@
 
 use std::path::PathBuf;
 
-const SHM_H: &str = include_str!("../../../ext/l4ac_mm/src/mac_shm.h");
-const CMD_H: &str = include_str!("../../../ext/l4ac_mm/src/mac_cmd.h");
+const SHM_H: &str = include_str!("../../../ext/l4ac_mm/src/l4ac_shm.h");
+const CMD_H: &str = include_str!("../../../ext/l4ac_mm/src/l4ac_cmd.h");
 
 fn repo_root() -> PathBuf {
     // CARGO_MANIFEST_DIR is rust/l4ac; the workspace root is two levels up.
@@ -23,13 +23,22 @@ fn repo_root() -> PathBuf {
 #[test]
 fn shm_header_agrees_with_the_rust_side() {
     // Magic names the protocol; if it changes the two sides cannot attach.
-    assert!(SHM_H.contains("MAC_SHM_MAGIC = 0x3143414Du"), "C++ magic\n{SHM_H}");
-    assert!(SHM_H.contains("MAC_SHM_VERSION = 1"), "C++ version\n{SHM_H}");
     assert!(
-        SHM_H.contains("MAC_SHM_DATA_OFFSET = 4096"),
+        SHM_H.contains("l4ac_shm_MAGIC = 0x3143414Du"),
+        "C++ magic\n{SHM_H}"
+    );
+    assert!(
+        SHM_H.contains("l4ac_shm_VERSION = 1"),
+        "C++ version\n{SHM_H}"
+    );
+    assert!(
+        SHM_H.contains("l4ac_shm_DATA_OFFSET = 4096"),
         "ring data must start at 4096"
     );
-    assert!(SHM_H.contains("sizeof(MacEvHeader) == 32"), "record header size");
+    assert!(
+        SHM_H.contains("sizeof(L4acEvHeader) == 32"),
+        "record header size"
+    );
     assert!(SHM_H.contains("Local\\\\L4AC_Shm_v1"), "mapping name");
     // The writer drops a payload above 0x10000; the decoder must agree or a
     // legal record would be refused as corrupt.
@@ -44,10 +53,10 @@ fn shm_header_agrees_with_the_rust_side() {
 
 #[test]
 fn command_header_agrees_with_the_rust_side() {
-    assert!(CMD_H.contains("MAC_CMD_MAGIC    0x31434D43u"));
-    assert!(CMD_H.contains("MAC_CMD_VERSION  1u"));
-    assert!(CMD_H.contains("MAC_CMD_HDR      64u"));
-    assert!(CMD_H.contains("MAC_CMD_MAX_REC  1024u"));
+    assert!(CMD_H.contains("l4ac_cmd_MAGIC    0x31434D43u"));
+    assert!(CMD_H.contains("l4ac_cmd_VERSION  1u"));
+    assert!(CMD_H.contains("l4ac_cmd_HDR      64u"));
+    assert!(CMD_H.contains("l4ac_cmd_MAX_REC  1024u"));
     assert!(CMD_H.contains("Local\\\\L4AC_Cmd_v1"));
     assert_eq!(l4ac::cmd::HEADER, 64);
     assert_eq!(l4ac::cmd::MAX_REC, 1024);
@@ -58,21 +67,21 @@ fn command_header_agrees_with_the_rust_side() {
 #[test]
 fn event_type_numbers_are_pinned() {
     let expected = [
-        ("MAC_EV_HEARTBEAT", 1),
-        ("MAC_EV_CLIENT_COMMAND", 2),
-        ("MAC_EV_LEVEL_INIT", 3),
-        ("MAC_EV_SERVER_ACTIVATE", 4),
-        ("MAC_EV_PLAYER_CONNECT", 5),
-        ("MAC_EV_PLAYER_DISCONNECT", 6),
-        ("MAC_EV_LOG", 7),
-        ("MAC_EV_USERCMD_BATCH", 8),
-        ("MAC_EV_USERCMD", 9),
-        ("MAC_EV_PLAYER_INFO", 10),
-        ("MAC_EV_PLAYER_EYE", 11),
+        ("L4AC_EV_HEARTBEAT", 1),
+        ("L4AC_EV_CLIENT_COMMAND", 2),
+        ("L4AC_EV_LEVEL_INIT", 3),
+        ("L4AC_EV_SERVER_ACTIVATE", 4),
+        ("L4AC_EV_PLAYER_CONNECT", 5),
+        ("L4AC_EV_PLAYER_DISCONNECT", 6),
+        ("L4AC_EV_LOG", 7),
+        ("L4AC_EV_USERCMD_BATCH", 8),
+        ("L4AC_EV_USERCMD", 9),
+        ("L4AC_EV_PLAYER_INFO", 10),
+        ("L4AC_EV_PLAYER_EYE", 11),
     ];
     for (name, value) in expected {
         let needle = format!("{name} = {value}");
-        assert!(SHM_H.contains(&needle), "mac_shm.h is missing `{needle}`");
+        assert!(SHM_H.contains(&needle), "l4ac_shm.h is missing `{needle}`");
     }
     assert_eq!(l4ac::detector::EV_USERCMD, 9);
     assert_eq!(l4ac::detector::EV_PLAYER_EYE, 11);
@@ -86,15 +95,27 @@ fn replay_fixtures_are_present_and_pass() {
     let root = repo_root().join("tests").join("replay");
     assert!(root.is_dir(), "missing replay root: {}", root.display());
     let cases = l4ac::replay::load_cases(&root).expect("load replay cases");
-    assert!(!cases.is_empty(), "no replay cases under {}", root.display());
+    assert!(
+        !cases.is_empty(),
+        "no replay cases under {}",
+        root.display()
+    );
     let weights = std::collections::HashMap::new();
     let mut failures = Vec::new();
     for case in &cases {
         let result = l4ac::replay::run_case(case, &weights, false)
             .unwrap_or_else(|e| panic!("case {} could not run: {e}", case.name));
         if !result.ok {
-            failures.push(format!("{}\n    - {}", result.line(), result.failures.join("\n    - ")));
+            failures.push(format!(
+                "{}\n    - {}",
+                result.line(),
+                result.failures.join("\n    - ")
+            ));
         }
     }
-    assert!(failures.is_empty(), "replay regressions:\n{}", failures.join("\n"));
+    assert!(
+        failures.is_empty(),
+        "replay regressions:\n{}",
+        failures.join("\n")
+    );
 }

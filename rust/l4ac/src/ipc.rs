@@ -2,13 +2,13 @@
 //!
 //! The Windows mapping lives in `main.rs`; everything that decides whether a
 //! record is trustworthy lives here so it can be tested without a live server.
-//! The format is the one `ext/l4ac_mm/src/mac_shm.h` produces and must stay
+//! The format is the one `ext/l4ac_mm/src/l4ac_shm.h` produces and must stay
 //! binary compatible (the C++ side is rebuilt from the same checkout, but an
 //! installed extension may lag behind a newer detector):
 //!
 //! ```text
-//! [0 .. 4096)            MacShmHeader (magic, version, capacity, write_pos, ...)
-//! [4096 .. 4096+cap)     record ring: MacEvHeader (32 B) followed by payload,
+//! [0 .. 4096)            L4acShmHeader (magic, version, capacity, write_pos, ...)
+//! [4096 .. 4096+cap)     record ring: L4acEvHeader (32 B) followed by payload,
 //!                        every record padded to 8 bytes
 //! ```
 //!
@@ -20,7 +20,7 @@
 
 /// Size of one record header on the wire.
 pub const EV_HEADER: usize = 32;
-/// Producer-side magic from `ext/l4ac_mm/src/mac_shm.h`; pinned by
+/// Producer-side magic from `ext/l4ac_mm/src/l4ac_shm.h`; pinned by
 /// `rust/l4ac/tests/ipc_layout.rs` so the two sides cannot drift silently.
 pub const SHM_MAGIC: u32 = 0x3143_414D;
 /// Producer-side header version.
@@ -29,7 +29,7 @@ pub const SHM_VERSION: u32 = 1;
 /// Offset of the record ring inside the mapping.
 pub const DATA_OFFSET: usize = 4096;
 
-/// Largest payload the producer can emit (`MacShm::Write` refuses above this).
+/// Largest payload the producer can emit (`L4acShm::Write` refuses above this).
 pub const MAX_PAYLOAD: u32 = 0x10000;
 
 /// Smaller than this is not a ring any producer can create.
@@ -57,12 +57,14 @@ impl RingError {
             RingError::BadLength { pos, size } => format!(
                 "corrupt record at {pos}: size {size} is below {EV_HEADER} or not 8-byte aligned"
             ),
-            RingError::TooLarge { pos, size, limit } => format!(
-                "corrupt record at {pos}: size {size} exceeds the {limit} byte payload cap"
-            ),
-            RingError::BeyondCapacity { pos, size, capacity } => format!(
-                "corrupt record at {pos}: size {size} exceeds the {capacity} byte ring"
-            ),
+            RingError::TooLarge { pos, size, limit } => {
+                format!("corrupt record at {pos}: size {size} exceeds the {limit} byte payload cap")
+            }
+            RingError::BeyondCapacity {
+                pos,
+                size,
+                capacity,
+            } => format!("corrupt record at {pos}: size {size} exceeds the {capacity} byte ring"),
         }
     }
 
@@ -133,7 +135,11 @@ impl Ring {
     pub fn read(self, data: &[u8], pos: u64) -> Result<(Record, u64), RingError> {
         let cap = self.capacity;
         if data.len() < self.mapping_len() {
-            return Err(RingError::BeyondCapacity { pos, size: EV_HEADER as u32, capacity: cap });
+            return Err(RingError::BeyondCapacity {
+                pos,
+                size: EV_HEADER as u32,
+                capacity: cap,
+            });
         }
         let head = self.copy_out(data, pos, EV_HEADER);
         let size = u32::from_le_bytes([head[0], head[1], head[2], head[3]]);
@@ -148,16 +154,33 @@ impl Ring {
             return Err(RingError::BadLength { pos, size });
         }
         if size - EV_HEADER as u32 > MAX_PAYLOAD {
-            return Err(RingError::TooLarge { pos, size, limit: MAX_PAYLOAD });
+            return Err(RingError::TooLarge {
+                pos,
+                size,
+                limit: MAX_PAYLOAD,
+            });
         }
         if u64::from(size) > cap {
-            return Err(RingError::BeyondCapacity { pos, size, capacity: cap });
+            return Err(RingError::BeyondCapacity {
+                pos,
+                size,
+                capacity: cap,
+            });
         }
 
         let payload_len = (size - EV_HEADER as u32) as usize;
         let payload = self.copy_out(data, pos.wrapping_add(EV_HEADER as u64), payload_len);
         Ok((
-            Record { size, etype, flags, tick, slot, steamid, timestamp_ms, payload },
+            Record {
+                size,
+                etype,
+                flags,
+                tick,
+                slot,
+                steamid,
+                timestamp_ms,
+                payload,
+            },
             pos.wrapping_add(u64::from(size)),
         ))
     }
@@ -198,7 +221,7 @@ mod tests {
         Ring::new(CAP).expect("test ring")
     }
 
-    /// Writes one record at `pos`, wrapping like `MacShm::Write` does.
+    /// Writes one record at `pos`, wrapping like `L4acShm::Write` does.
     fn put(data: &mut [u8], cap: u64, pos: u64, etype: u16, tick: u32, payload: &[u8]) -> u32 {
         let size = ((EV_HEADER + payload.len() + 7) & !7) as u32;
         let mut buf = vec![0u8; size as usize];

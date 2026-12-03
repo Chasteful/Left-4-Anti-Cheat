@@ -1,6 +1,6 @@
 //! Reverse command channel: the detection process writes, the C++ extension reads.
 //!
-//! Mirror of `ext/l4ac_mm/src/mac_cmd.h`. A ring of length-prefixed ASCII
+//! Mirror of `ext/l4ac_mm/src/l4ac_cmd.h`. A ring of length-prefixed ASCII
 //! command lines in a page-file mapping; no network, no RCON password, nothing
 //! that depends on the server's UDP stack (which is unreliable on this box).
 //!
@@ -33,7 +33,13 @@ extern "system" {
         max_lo: u32,
         name: *const u16,
     ) -> *mut c_void;
-    fn MapViewOfFile(mapping: *mut c_void, access: u32, off_hi: u32, off_lo: u32, len: usize) -> *mut c_void;
+    fn MapViewOfFile(
+        mapping: *mut c_void,
+        access: u32,
+        off_hi: u32,
+        off_lo: u32,
+        len: usize,
+    ) -> *mut c_void;
     fn UnmapViewOfFile(base: *const c_void) -> i32;
     fn CloseHandle(handle: *mut c_void) -> i32;
 }
@@ -41,7 +47,7 @@ extern "system" {
 pub const CMD_NAME: &str = "Local\\L4AC_Cmd_v1";
 
 /// The ring name actually used. `L4AC_CMD_NAME` (matching the extension's
-/// override in mac_cmd.h) lets a test daemon run beside a live one; unset keeps
+/// override in l4ac_cmd.h) lets a test daemon run beside a live one; unset keeps
 /// the protocol name.
 pub fn command_name() -> String {
     match std::env::var("L4AC_CMD_NAME") {
@@ -59,10 +65,10 @@ const PAGE_READWRITE: u32 = 0x04;
 const FILE_MAP_ALL_ACCESS: u32 = 0x000F_001F;
 const INVALID_HANDLE_VALUE: *mut c_void = usize::MAX as *mut c_void;
 
-/// Largest record the reader accepts (`MAC_CMD_MAX_REC` in the extension).
+/// Largest record the reader accepts (`l4ac_cmd_MAX_REC` in the extension).
 pub const MAX_REC: usize = 1024;
 
-// header field offsets (see MacCmdHeader)
+// header field offsets (see L4acCmdHeader)
 const OFF_MAGIC: usize = 0;
 const OFF_VERSION: usize = 4;
 const OFF_CAPACITY: usize = 8;
@@ -219,7 +225,11 @@ impl CmdQueue {
         let commands = self.load(OFF_COMMANDS);
         self.store(OFF_COMMANDS, commands.wrapping_add(1));
         self.unlock();
-        eprintln!("[cmd-trace] push after w={} r={}", self.load(OFF_WRITE), self.load(OFF_READ));
+        eprintln!(
+            "[cmd-trace] push after w={} r={}",
+            self.load(OFF_WRITE),
+            self.load(OFF_READ)
+        );
         true
     }
 

@@ -67,14 +67,14 @@
 **唯一必读文件**：`ext/l4ac_mm/src/l4ac_mm.cpp`，按这个顺序读：
 
 1. `Load()` —— 注册了哪 9 个 hook、4 个控制台命令；为什么开头要把 `sv_hibernate_when_empty` 关掉（不关，空服里 GameFrame 根本不跑）。
-2. `Hook_GameFrame` —— 每帧做什么：每 6 帧（5 Hz）发一次玩家眼位 `PLAYER_EYE`、每 30 帧发服务器信息与心跳、每帧 `MacPollCommands(4)` 读回命令。
+2. `Hook_GameFrame` —— 每帧做什么：每 6 帧（5 Hz）发一次玩家眼位 `PLAYER_EYE`、每 30 帧发服务器信息与心跳、每帧 `L4acPollCommands(4)` 读回命令。
 3. `Hook_ProcessUsercmds` —— **最值得读的 40 行**。它在引擎给的 `bf_read` 上做私有副本，倒着做 delta 解码，再按 `command_number` 升序发出去。你要记住两条：
    - 收到的一批指令是**倒序 delta 压缩**的，所以必须先全部解出来再排序；
    - 规则依赖"上一条指令"，所以发布顺序必须是升序，这是全系统的隐含契约。
 4. `Hook_ClientCommand` / `ClientConnect` / `ClientPutInServer` / `ClientDisconnect` —— 文本命令、黑名单、名字与 SteamID 的登记时机。
-5. `MacKickSlot()` —— 为什么不用 `kickid`（L4D2 会报 "bad server command"），而是走 `INetChannel::GetMsgHandler()->Disconnect()`。
+5. `L4acKickSlot()` —— 为什么不用 `kickid`（L4D2 会报 "bad server command"），而是走 `INetChannel::GetMsgHandler()->Disconnect()`。
 
-辅助文件：`mac_shm.h`（生产者环）、`mac_cmd.h`（反向命令环）、`mac_ban.h`（黑名单文件）、`usercmd_read.h`（delta 解码）。
+辅助文件：`l4ac_shm.h`（生产者环）、`l4ac_cmd.h`（反向命令环）、`l4ac_ban.h`（黑名单文件）、`usercmd_read.h`（delta 解码）。
 
 **要补的概念**
 
@@ -95,7 +95,7 @@
 
 **要读的文件**
 
-- `ext/l4ac_mm/src/mac_shm.h`（约 320 行，建议整份读完）
+- `ext/l4ac_mm/src/l4ac_shm.h`（约 320 行，建议整份读完）
 - `rust/ l4ac/src/main.rs` 的读环循环（`OpenFileMappingW` → 校验 magic → 轮询 → `copy_ring`）
 
 **必须理解的四件事**
@@ -171,11 +171,11 @@ fn forget(&mut self, slot: u32) {}   // 玩家离开时清状态
 
 到了这里，问题不再是"会不会某门语言"，而是工程判断：
 
-- **加一种新事件类型**：C++ 侧定义 `type` 常量并发布 → `mac_shm.h` 里登记 → Rust 侧解析 → 规则消费 → `session.jsonl` 兼容（旧录像不能崩）。
+- **加一种新事件类型**：C++ 侧定义 `type` 常量并发布 → `l4ac_shm.h` 里登记 → Rust 侧解析 → 规则消费 → `session.jsonl` 兼容（旧录像不能崩）。
 - **调试方法论**：永远先 `--replay` 复现，再改规则；绝不在活服上调参数猜。录像就是你的单元测试。
-- **性能**：读环循环不能阻塞；每事件尽量不分配；扩展侧每 300 帧 flush 一次剖析数据（`mac_shm.h` 里的 profiler）就是为这个准备的。
+- **性能**：读环循环不能阻塞；每事件尽量不分配；扩展侧每 300 帧 flush 一次剖析数据（`l4ac_shm.h` 里的 profiler）就是为这个准备的。
 - **部署**：`.dll` 放 `left4dead2\addons\l4ac\bin\`，改完要重启服务器；` l4ac.exe` 改完只用重启检测器。
-**可以顺手学一点 C++ 写法的场合**（不着急）：新增 hook、改 `MacKickSlot` 的提示文案、优化 hot path。真到那时再学 `SourceHook` 与 `CHandle` 就够了。
+**可以顺手学一点 C++ 写法的场合**（不着急）：新增 hook、改 `L4acKickSlot` 的提示文案、优化 hot path。真到那时再学 `SourceHook` 与 `CHandle` 就够了。
 
 ---
 

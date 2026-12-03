@@ -125,10 +125,10 @@ experimental = true      # 只记录
    把现有 11 条规则改写成检查器，`cargo test` 保持全绿、真人一局 `alerts=0`。← 建议先做这个
 2. **verbose + 证据落地**：`Flag.verbose` 改成结构化 key=value，写 JSONL，WebUI 加证据页。
 3. **配置化**：`--config punish.toml`（手写解析，不引 crate），`enabled/decay/setback_vl/test-mode`。
-4. **玩家状态补全**（C++ 侧）：`MAC_EV_PLAYER_STATE`（生命/存活/蹲/武器 ID，1 Hz）+ `MAC_EV_WEAPON_FIRE`
+4. **玩家状态补全**（C++ 侧）：`L4AC_EV_PLAYER_STATE`（生命/存活/蹲/武器 ID，1 Hz）+ `L4AC_EV_WEAPON_FIRE`
    （真正的开火事件，替换现在的 `IN_ATTACK` 上升沿代理）。
 5. **缓解动作 v1**：`AIMLOCK` 角度钳制（实验性、默认关），带 `--dry-run` 只打印不写。
-6. **可见性**：C++ 侧加 `MAC_EV_TRACE`（玩家眼睛 → 敌人眼睛的 `UTIL_TraceLine`，判断中间是否被墙挡），
+6. **可见性**：C++ 侧加 `L4AC_EV_TRACE`（玩家眼睛 → 敌人眼睛的 `UTIL_TraceLine`，判断中间是否被墙挡），
    `AIMLOCK` 才能区分"穿墙自瞄"和"正常瞄人"。
 7. 20 人压测（要先把 DS 的 UDP 进出问题解决，见 HANDOFF §7）。
 

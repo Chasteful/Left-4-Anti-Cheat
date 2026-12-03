@@ -1,7 +1,7 @@
 // Minimal copy of the SDK usercmd reader, used to decode the commands the client
 // sends inside IServerGameClients::ProcessUsercmds.
 //
-// Source: C:\Community\sdks\hl2sdk-l4d2\game\shared\usercmd.cpp (ReadUsercmd) and
+// Source: \sdks\hl2sdk-l4d2\game\shared\usercmd.cpp (ReadUsercmd) and
 // game\shared\usercmd.h (CUserCmd). The HL2_DLL-only branch (entitygroundcontact)
 // is compiled out for L4D2, exactly like the SDK build.
 //
@@ -18,7 +18,7 @@
 #define WEAPON_SUBTYPE_BITS 6
 #endif
 
-struct MacUserCmd
+struct L4acUserCmd
 {
 	int command_number;
 	int tick_count;
@@ -34,13 +34,13 @@ struct MacUserCmd
 	short mousedy;
 };
 
-inline void MacResetUserCmd(MacUserCmd *cmd)
+inline void L4acResetUserCmd(L4acUserCmd *cmd)
 {
 	memset(cmd, 0, sizeof(*cmd));
 }
 
 // delta-decoded read, mirrors ReadUsercmd() from the SDK
-inline void MacReadUserCmd(bf_read *buf, MacUserCmd *move, const MacUserCmd *from)
+inline void L4acReadUserCmd(bf_read *buf, L4acUserCmd *move, const L4acUserCmd *from)
 {
 	*move = *from;
 

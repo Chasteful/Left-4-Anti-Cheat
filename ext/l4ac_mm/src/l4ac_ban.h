@@ -20,12 +20,12 @@
 #include <string.h>
 #include <windows.h>
 
-#define MAC_MAX_BANS     4096
-#define MAC_BAN_REASON   128
-#define MAC_STEAM2_LEN   32
+#define L4AC_MAX_BANS     4096
+#define l4ac_ban_REASON   128
+#define L4AC_STEAM2_LEN   32
 
 // STEAM_X:Y:Z -> SteamID64.  Z is the account number, Y the lowest bit.
-inline bool MacSteam2To64(const char *in, unsigned long long *out)
+inline bool L4acSteam2To64(const char *in, unsigned long long *out)
 {
 	if (!in || !out)
 	{
@@ -40,7 +40,7 @@ inline bool MacSteam2To64(const char *in, unsigned long long *out)
 	return true;
 }
 
-inline void MacSteam64To2(unsigned long long sid, char *buf, size_t cap)
+inline void L4acSteam64To2(unsigned long long sid, char *buf, size_t cap)
 {
 	if (sid < 76561197960265728ull)
 	{
@@ -53,7 +53,7 @@ inline void MacSteam64To2(unsigned long long sid, char *buf, size_t cap)
 }
 
 // Accepts either representation; "STEAM_..." or a bare 17 digit id.
-inline bool MacParseSteamID(const char *in, unsigned long long *out)
+inline bool L4acParseSteamID(const char *in, unsigned long long *out)
 {
 	if (!in || !*in || !out)
 	{
@@ -65,7 +65,7 @@ inline bool MacParseSteamID(const char *in, unsigned long long *out)
 	}
 	if (in[0] == 'S' || in[0] == 's')
 	{
-		return MacSteam2To64(in, out);
+		return L4acSteam2To64(in, out);
 	}
 	char *end = nullptr;
 	unsigned long long v = _strtoui64(in, &end, 10);
@@ -77,14 +77,14 @@ inline bool MacParseSteamID(const char *in, unsigned long long *out)
 	return true;
 }
 
-struct MacBanEntry
+struct L4acBanEntry
 {
 	unsigned long long sid;
-	char reason[MAC_BAN_REASON];
+	char reason[l4ac_ban_REASON];
 	char when[24];
 };
 
-class MacBanList
+class L4acBanList
 {
 public:
 	void SetPath(const char *p) { _snprintf_s(m_path, sizeof(m_path), _TRUNCATE, "%s", p); }
@@ -126,7 +126,7 @@ public:
 		}
 
 		char line[512];
-		while (fgets(line, sizeof(line), fp) && m_count < MAC_MAX_BANS)
+		while (fgets(line, sizeof(line), fp) && m_count < L4AC_MAX_BANS)
 		{
 			char *p = line;
 			while (*p == ' ' || *p == '\t')
@@ -138,12 +138,12 @@ public:
 				continue;
 			}
 
-			if (m_count >= MAC_MAX_BANS)
+			if (m_count >= L4AC_MAX_BANS)
 			{
 				break;
 			}
 
-			MacBanEntry *e = &m_entries[m_count];
+			L4acBanEntry *e = &m_entries[m_count];
 			ZeroMemory(e, sizeof(*e));
 
 			char *bar = strchr(p, '|');
@@ -153,7 +153,7 @@ public:
 			}
 
 			unsigned long long sid = 0;
-			if (!MacParseSteamID(p, &sid))
+			if (!L4acParseSteamID(p, &sid))
 			{
 				continue;
 			}
@@ -189,18 +189,18 @@ public:
 		{
 			if (reason && *reason)
 			{
-				_snprintf_s(m_entries[i].reason, MAC_BAN_REASON, _TRUNCATE, "%s", reason);
+				_snprintf_s(m_entries[i].reason, l4ac_ban_REASON, _TRUNCATE, "%s", reason);
 			}
 			return Save();
 		}
-		if (m_count >= MAC_MAX_BANS)
+		if (m_count >= L4AC_MAX_BANS)
 		{
 			return false;
 		}
-		MacBanEntry *e = &m_entries[m_count++];
+		L4acBanEntry *e = &m_entries[m_count++];
 		ZeroMemory(e, sizeof(*e));
 		e->sid = sid;
-		_snprintf_s(e->reason, MAC_BAN_REASON, _TRUNCATE, "%s", reason ? reason : "");
+		_snprintf_s(e->reason, l4ac_ban_REASON, _TRUNCATE, "%s", reason ? reason : "");
 		return Save();
 	}
 
@@ -236,11 +236,11 @@ public:
 		}
 
 		fprintf(fp, "# L4AC server blacklist -- one SteamID per line: id|reason\n");
-		fprintf(fp, "# written by the extension (mac_banid) or by the detection process\n");
+		fprintf(fp, "# written by the extension (l4ac_banid) or by the detection process\n");
 		for (int i = 0; i < m_count; i++)
 		{
-			char sid2[MAC_STEAM2_LEN];
-			MacSteam64To2(m_entries[i].sid, sid2, sizeof(sid2));
+			char sid2[L4AC_STEAM2_LEN];
+			L4acSteam64To2(m_entries[i].sid, sid2, sizeof(sid2));
 			fprintf(fp, "%s|%s\n", sid2, m_entries[i].reason);
 		}
 		fclose(fp);
@@ -249,7 +249,7 @@ public:
 	}
 
 private:
-	MacBanEntry m_entries[MAC_MAX_BANS];
+	L4acBanEntry m_entries[L4AC_MAX_BANS];
 	int m_count = 0;
 	char m_path[MAX_PATH] = { 0 };
 };

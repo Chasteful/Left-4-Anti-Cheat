@@ -17,11 +17,11 @@
 #include <windows.h>
 #include <string.h>
 
-#define MAC_CMD_NAME     "Local\\L4AC_Cmd_v1"
+#define l4ac_cmd_NAME     "Local\\L4AC_Cmd_v1"
 
-// Optional channel override, matching MacShmName() in mac_shm.h. Unset/empty
+// Optional channel override, matching L4acShmName() in l4ac_shm.h. Unset/empty
 // keeps the default name so existing detectors keep working.
-inline const char *MacCmdName()
+inline const char *L4acCmdName()
 {
 	static char s_name[128] = {0};
 	if (s_name[0])
@@ -30,7 +30,7 @@ inline const char *MacCmdName()
 	}
 	char *env = nullptr;
 	size_t len = 0;
-	const char *name = MAC_CMD_NAME;
+	const char *name = l4ac_cmd_NAME;
 	if (_dupenv_s(&env, &len, "L4AC_CMD_NAME") == 0 && env)
 	{
 		if (env[0])
@@ -42,13 +42,13 @@ inline const char *MacCmdName()
 	}
 	return name;
 }
-#define MAC_CMD_MAGIC    0x31434D43u // 'CMC1'
-#define MAC_CMD_VERSION  1u
-#define MAC_CMD_HDR      64u
-#define MAC_CMD_CAP      (64u * 1024u)
-#define MAC_CMD_MAX_REC  1024u
+#define l4ac_cmd_MAGIC    0x31434D43u // 'CMC1'
+#define l4ac_cmd_VERSION  1u
+#define l4ac_cmd_HDR      64u
+#define l4ac_cmd_CAP      (64u * 1024u)
+#define l4ac_cmd_MAX_REC  1024u
 
-struct MacCmdHeader
+struct L4acCmdHeader
 {
 	volatile unsigned int magic;
 	volatile unsigned int version;
@@ -59,14 +59,14 @@ struct MacCmdHeader
 	unsigned int reserved[10];
 };
 
-class MacCmdQueue
+class L4acCmdQueue
 {
 public:
 	bool Open()
 	{
 		Close();
 
-		HANDLE map = OpenFileMappingA(FILE_MAP_ALL_ACCESS, FALSE, MacCmdName());
+		HANDLE map = OpenFileMappingA(FILE_MAP_ALL_ACCESS, FALSE, L4acCmdName());
 		if (!map)
 		{
 			return false;
@@ -79,9 +79,9 @@ public:
 			return false;
 		}
 
-		MacCmdHeader *hdr = (MacCmdHeader *)view;
-		if (hdr->magic != MAC_CMD_MAGIC || hdr->version != MAC_CMD_VERSION ||
-			hdr->capacity != MAC_CMD_CAP)
+		L4acCmdHeader *hdr = (L4acCmdHeader *)view;
+		if (hdr->magic != l4ac_cmd_MAGIC || hdr->version != l4ac_cmd_VERSION ||
+			hdr->capacity != l4ac_cmd_CAP)
 		{
 			UnmapViewOfFile(view);
 			CloseHandle(map);
@@ -95,7 +95,7 @@ public:
 		m_map = map;
 		m_view = view;
 		m_hdr = hdr;
-		m_data = (unsigned char *)view + MAC_CMD_HDR;
+		m_data = (unsigned char *)view + l4ac_cmd_HDR;
 		return true;
 	}
 
@@ -143,35 +143,35 @@ public:
 		// therefore a wrapped/corrupt header) as a huge difference; comparing
 		// the other way round would treat every normal window as corrupt.
 		unsigned int available = w - r;
-		if (available > MAC_CMD_CAP)
+		if (available > l4ac_cmd_CAP)
 		{
 			m_hdr->read_pos = w; // cannot describe pending data: drop it
 			return false;
 		}
 
-		unsigned int pos = r % MAC_CMD_CAP;
+		unsigned int pos = r % l4ac_cmd_CAP;
 		unsigned int len = 0;
 		memcpy(&len, m_data + pos, sizeof(len));
 		// len 0 / > MAX_REC / a record that does not fit the unread window: the
 		// header cannot have been produced by our writer.
-		if (len == 0 || len > MAC_CMD_MAX_REC)
+		if (len == 0 || len > l4ac_cmd_MAX_REC)
 		{
 			m_hdr->read_pos = w; // give up on this record
 			return false;
 		}
 
 		unsigned int total = (len + 4u + 3u) & ~3u;
-		if (total > available || total > MAC_CMD_CAP)
+		if (total > available || total > l4ac_cmd_CAP)
 		{
 			m_hdr->read_pos = w; // truncated/corrupt tail, skip the window
 			return false;
 		}
-		unsigned int start = (pos + 4u) % MAC_CMD_CAP;
+		unsigned int start = (pos + 4u) % l4ac_cmd_CAP;
 
 		unsigned int want = (len < (unsigned int)(cap - 1)) ? len : (unsigned int)(cap - 1);
 		for (unsigned int i = 0; i < want; i++)
 		{
-			out[i] = (char)m_data[(start + i) % MAC_CMD_CAP];
+			out[i] = (char)m_data[(start + i) % l4ac_cmd_CAP];
 		}
 		out[want] = '\0';
 
@@ -182,6 +182,6 @@ public:
 private:
 	void *m_map = nullptr;
 	void *m_view = nullptr;
-	MacCmdHeader *m_hdr = nullptr;
+	L4acCmdHeader *m_hdr = nullptr;
 	unsigned char *m_data = nullptr;
 };

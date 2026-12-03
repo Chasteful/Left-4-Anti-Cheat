@@ -11,8 +11,8 @@
 //   * forces the two hidden hibernation cvars off, otherwise an empty L4D2
 //     server never runs GameFrame at all and every per-frame rule would be dead
 //
-// IMPORTANT: build against C:\Community\sdks\mm1345 (commit 406383a, plugin API
-// 17). The newer C:\Community\sdks\mm (plugin API 18, KHook) is ABI incompatible
+// IMPORTANT: build against \sdks\mm1345 (commit 406383a, plugin API
+// 17). The newer \sdks\mm (plugin API 18, KHook) is ABI incompatible
 // with MM 2.0.0-git1345: the plugin is rejected ("Plugin requires newer Metamod
 // version (18 > 17)") and faking GetApiVersion() then calls the wrong ISmmAPI
 // vtable slots and kills the server.
@@ -34,10 +34,10 @@
 #include <iclient.h>     // IClient::Disconnect
 #include <tier1/bitbuf.h>
 
-#include "mac_shm.h"
+#include "l4ac_shm.h"
 #include "usercmd_read.h"
-#include "mac_cmd.h"
-#include "mac_ban.h"
+#include "l4ac_cmd.h"
+#include "l4ac_ban.h"
 
 // ---------------------------------------------------------------------------
 // logging
@@ -48,7 +48,7 @@ static char g_logpath[MAX_PATH] = { 0 };
 // defined at the bottom, referenced when dumping the module base
 extern "C" __declspec(dllexport) void *CreateInterface(const char *name, int *code);
 
-static void MACLog(const char *fmt, ...)
+static void L4AC_Log(const char *fmt, ...)
 {
 	char buf[2048];
 	va_list ap;
@@ -72,7 +72,7 @@ static void MACLog(const char *fmt, ...)
 }
 
 // write to our log file and to the server console
-static void MAC_CONLOG(const char *fmt, ...)
+static void L4AC_CONLOG(const char *fmt, ...)
 {
 	char buf[2048];
 	va_list ap;
@@ -80,7 +80,7 @@ static void MAC_CONLOG(const char *fmt, ...)
 	_vsnprintf_s(buf, sizeof(buf), _TRUNCATE, fmt, ap);
 	va_end(ap);
 
-	MACLog("%s", buf);
+	L4AC_Log("%s", buf);
 }
 
 // ---------------------------------------------------------------------------
@@ -100,7 +100,7 @@ static double g_prof_uc_ms = 0.0;
 static double g_prof_uc_max_ms = 0.0;
 static unsigned long long g_prof_n = 0;
 
-static double MacQpc(void)
+static double L4acQpc(void)
 {
 	if (g_prof_freq.QuadPart == 0)
 	{
@@ -115,14 +115,14 @@ static double MacQpc(void)
 	return (double)c.QuadPart * 1000.0 / (double)g_prof_freq.QuadPart;
 }
 
-static void MacProfFlush(void)
+static void L4acProfFlush(void)
 {
 	if (g_prof_n == 0)
 	{
 		return;
 	}
 	double n = (double)g_prof_n;
-	MACLog("prof n=%llu frame=%.3fms eye=%.3fms poll=%.3fms clientcmd=%.3fms usercmds=%.3fms (max %.3f)",
+	L4AC_Log("prof n=%llu frame=%.3fms eye=%.3fms poll=%.3fms clientcmd=%.3fms usercmds=%.3fms (max %.3f)",
 		g_prof_n, g_prof_frame_ms / n, g_prof_eye_ms / n, g_prof_poll_ms / n,
 		g_prof_cmd_ms / n, g_prof_uc_ms / n, g_prof_uc_max_ms);
 	g_prof_frame_ms = g_prof_eye_ms = g_prof_poll_ms = g_prof_cmd_ms = g_prof_uc_ms = 0.0;
@@ -153,9 +153,9 @@ static uint32_t g_maxclients = 0;
 static uint32_t g_player_count = 0;
 static bool g_player_slot[256] = { false };
 static DWORD g_ident_ms[256] = { 0 }; // last PLAYER_INFO emit per slot (throttle)
-static MacShm g_shm;
-static MacCmdQueue g_cmd;   // reverse channel: Rust -> us
-static MacBanList g_bans;   // permanent SteamID blacklist
+static L4acShm g_shm;
+static L4acCmdQueue g_cmd;   // reverse channel: Rust -> us
+static L4acBanList g_bans;   // permanent SteamID blacklist
 static bool g_cmds_registered = false;
 static unsigned long long g_kicks = 0;
 static unsigned long long g_bans_applied = 0;
@@ -164,13 +164,13 @@ static unsigned long long g_bans_applied = 0;
 // helpers
 // ---------------------------------------------------------------------------
 
-static uint32_t MacTick()
+static uint32_t L4acTick()
 {
 	CGlobalVars *gv = g_SMAPI ? g_SMAPI->GetCGlobals() : nullptr;
 	return gv ? (uint32_t)gv->tickcount : 0;
 }
 
-static int MacEdictIndex(edict_t *pEntity)
+static int L4acEdictIndex(edict_t *pEntity)
 {
 	CGlobalVars *gv = g_SMAPI ? g_SMAPI->GetCGlobals() : nullptr;
 	if (!pEntity || !gv || !gv->pEdicts)
@@ -183,14 +183,14 @@ static int MacEdictIndex(edict_t *pEntity)
 // SteamID64 of a client (0 for bots / not yet authenticated). L4D2 fills
 // player_info_t.xuid in cdll_int.h; the guid string is kept as a fallback so a
 // ledger entry always has something stable to key on.
-static uint64_t MacSteamID(edict_t *pEntity)
+static uint64_t L4acSteamID(edict_t *pEntity)
 {
 	if (!g_engine || !pEntity)
 	{
 		return 0;
 	}
 	// hl2sdk-l4d2: GetPlayerInfo(int playerIndex, player_info_t*) -- edict index
-	int idx = MacEdictIndex(pEntity);
+	int idx = L4acEdictIndex(pEntity);
 	if (idx <= 0)
 	{
 		return 0;
@@ -205,21 +205,21 @@ static uint64_t MacSteamID(edict_t *pEntity)
 	// already knows the authenticated SteamID string ("STEAM_1:0:12345").
 	const char *nid = g_engine->GetPlayerNetworkIDString(pEntity);
 	unsigned long long sid = 0;
-	if (nid && MacParseSteamID(nid, &sid))
+	if (nid && L4acParseSteamID(nid, &sid))
 	{
 		return (uint64_t)sid;
 	}
 	return 0;
 }
 
-static const char *MacPlayerName(edict_t *pEntity, char *buf, size_t buflen)
+static const char *L4acPlayerName(edict_t *pEntity, char *buf, size_t buflen)
 {
 	buf[0] = '\0';
 	if (!g_engine || !pEntity)
 	{
 		return buf;
 	}
-	int idx = MacEdictIndex(pEntity);
+	int idx = L4acEdictIndex(pEntity);
 	if (idx <= 0)
 	{
 		return buf;
@@ -235,13 +235,13 @@ static const char *MacPlayerName(edict_t *pEntity, char *buf, size_t buflen)
 // Names/steamids are only known once the engine has filled player_info_t, and a
 // detector restart mid-round would otherwise stay nameless until the next
 // reconnect -- so re-emit the identity, throttled to once per 5 s per slot.
-static void MacEmitPlayerInfo(edict_t *pEntity)
+static void L4acEmitPlayerInfo(edict_t *pEntity)
 {
 	if (!g_shm.IsOpen() || !pEntity)
 	{
 		return;
 	}
-	int idx = MacEdictIndex(pEntity);
+	int idx = L4acEdictIndex(pEntity);
 	if (idx <= 0 || idx >= 256)
 	{
 		return;
@@ -252,16 +252,16 @@ static void MacEmitPlayerInfo(edict_t *pEntity)
 		return;
 	}
 	char nm[64];
-	MacPlayerName(pEntity, nm, sizeof(nm));
+	L4acPlayerName(pEntity, nm, sizeof(nm));
 	if (nm[0] == '\0')
 	{
 		return; // not fully in game yet; the next command retries
 	}
 	g_ident_ms[idx] = now;
-	uint64_t sid = MacSteamID(pEntity);
+	uint64_t sid = L4acSteamID(pEntity);
 	char line[192];
 	_snprintf_s(line, sizeof(line), _TRUNCATE, "name=%s sid=%llu", nm, (unsigned long long)sid);
-	g_shm.Write(MAC_EV_PLAYER_INFO, 0, MacTick(), (uint32_t)idx, sid, line, (uint32_t)strlen(line));
+	g_shm.Write(L4AC_EV_PLAYER_INFO, 0, L4acTick(), (uint32_t)idx, sid, line, (uint32_t)strlen(line));
 }
 
 // Eye origin + the angles the server actually holds for each player, sampled at
@@ -303,7 +303,7 @@ static void EmitEyeSnapshot(void)
 		}
 		// Keep the identity fresh for late-joining UIs: a player who never
 		// types a command would otherwise stay nameless until they reconnect.
-		MacEmitPlayerInfo(e);
+		L4acEmitPlayerInfo(e);
 		QAngle va = ps->v_angle;
 		// Bots have no client behind them: their eye origin teleports whenever
 		// the AI moves them, which would otherwise look like a position hack.
@@ -317,7 +317,7 @@ static void EmitEyeSnapshot(void)
 		char line[176];
 		_snprintf_s(line, sizeof(line), _TRUNCATE, "eye=%.1f,%.1f,%.1f va=%.1f,%.1f,%.1f bot=%d",
 			ear.x, ear.y, ear.z, va.x, va.y, va.z, fake);
-		g_shm.Write(MAC_EV_PLAYER_EYE, 0, MacTick(), (uint32_t)i, MacSteamID(e), line, (uint32_t)strlen(line));
+		g_shm.Write(L4AC_EV_PLAYER_EYE, 0, L4acTick(), (uint32_t)i, L4acSteamID(e), line, (uint32_t)strlen(line));
 	}
 }
 
@@ -337,12 +337,12 @@ static void ForceHibernateOff()
 		ConVar *cv = g_cvar->FindVar(names[i]);
 		if (!cv)
 		{
-			MAC_CONLOG("hibernate cvar %s NOT FOUND", names[i]);
+			L4AC_CONLOG("hibernate cvar %s NOT FOUND", names[i]);
 			continue;
 		}
 		int old = cv->GetInt();
 		cv->SetValue(0);
-		MAC_CONLOG("hibernate cvar %s: %d -> %d", names[i], old, cv->GetInt());
+		L4AC_CONLOG("hibernate cvar %s: %d -> %d", names[i], old, cv->GetInt());
 	}
 }
 
@@ -354,7 +354,7 @@ static void ForceHibernateOff()
 // Deliberately generic: the player must not learn which check fired.
 static char g_kick_notice[64] = "L4AC";
 
-static edict_t *MacEdictForSlot(int slot)
+static edict_t *L4acEdictForSlot(int slot)
 {
 	CGlobalVars *gv = g_SMAPI ? g_SMAPI->GetCGlobals() : nullptr;
 	if (!gv || !gv->pEdicts || slot <= 0 || slot >= 256)
@@ -369,7 +369,7 @@ static edict_t *MacEdictForSlot(int slot)
 	return e;
 }
 
-static int MacSlotForUserID(int userid)
+static int L4acSlotForUserID(int userid)
 {
 	CGlobalVars *gv = g_SMAPI ? g_SMAPI->GetCGlobals() : nullptr;
 	if (!gv || !gv->pEdicts || userid <= 0)
@@ -398,20 +398,20 @@ static int MacSlotForUserID(int userid)
 
 // A kick is visible in chat ("Kicked by Console: L4AC") but the reason only
 // goes to our log / evidence file, so a cheater cannot tune against the rules.
-static bool MacKickSlot(int slot, const char *reason, const char *source,
+static bool L4acKickSlot(int slot, const char *reason, const char *source,
 	const char *message = nullptr)
 {
-	edict_t *e = MacEdictForSlot(slot);
+	edict_t *e = L4acEdictForSlot(slot);
 	if (!e)
 	{
-		MACLog("kick slot=%d: not connected", slot);
+		L4AC_Log("kick slot=%d: not connected", slot);
 		return false;
 	}
 
 	int userid = g_engine->GetPlayerUserId(e);
 	if (userid <= 0)
 	{
-		MACLog("kick slot=%d: no userid", slot);
+		L4AC_Log("kick slot=%d: no userid", slot);
 		return false;
 	}
 
@@ -449,7 +449,7 @@ static bool MacKickSlot(int slot, const char *reason, const char *source,
 	}
 
 	g_kicks++;
-	MACLog("kick slot=%d userid=%d src=%s reason=%s notice=\"%s\"", slot, userid, source,
+	L4AC_Log("kick slot=%d userid=%d src=%s reason=%s notice=\"%s\"", slot, userid, source,
 		reason ? reason : "", notice);
 
 	if (g_shm.IsOpen())
@@ -457,12 +457,12 @@ static bool MacKickSlot(int slot, const char *reason, const char *source,
 		char line[192];
 		_snprintf_s(line, sizeof(line), _TRUNCATE, "slot=%d userid=%d src=%s reason=%s", slot, userid,
 			source ? source : "", reason ? reason : "");
-		g_shm.Write(MAC_EV_LOG, 0, MacTick(), (uint32_t)slot, MacSteamID(e), line, (uint32_t)strlen(line));
+		g_shm.Write(L4AC_EV_LOG, 0, L4acTick(), (uint32_t)slot, L4acSteamID(e), line, (uint32_t)strlen(line));
 	}
 	return true;
 }
 
-static void MacKickSteamID(uint64_t sid, const char *reason, const char *source)
+static void L4acKickSteamID(uint64_t sid, const char *reason, const char *source)
 {
 	CGlobalVars *gv = g_SMAPI ? g_SMAPI->GetCGlobals() : nullptr;
 	if (!gv || !gv->pEdicts || sid == 0)
@@ -476,26 +476,26 @@ static void MacKickSteamID(uint64_t sid, const char *reason, const char *source)
 		{
 			continue;
 		}
-		if (MacSteamID(e) == sid)
+		if (L4acSteamID(e) == sid)
 		{
-			MacKickSlot(i, reason, source);
+			L4acKickSlot(i, reason, source);
 		}
 	}
 }
 
-static bool MacBanSteamID(uint64_t sid, const char *reason, const char *source)
+static bool L4acBanSteamID(uint64_t sid, const char *reason, const char *source)
 {
 	if (sid == 0)
 	{
 		return false;
 	}
-	char s2[MAC_STEAM2_LEN];
-	MacSteam64To2(sid, s2, sizeof(s2));
+	char s2[L4AC_STEAM2_LEN];
+	L4acSteam64To2(sid, s2, sizeof(s2));
 
 	g_bans.Add(sid, reason);
 	g_bans_applied++;
 
-	MACLog("ban %s (%llu) src=%s reason=%s (blacklist now %d)",
+	L4AC_Log("ban %s (%llu) src=%s reason=%s (blacklist now %d)",
 		s2[0] ? s2 : "?", (unsigned long long)sid, source, reason ? reason : "", g_bans.Count());
 
 	if (g_shm.IsOpen())
@@ -503,22 +503,22 @@ static bool MacBanSteamID(uint64_t sid, const char *reason, const char *source)
 		char line[192];
 		_snprintf_s(line, sizeof(line), _TRUNCATE, "ban sid=%s src=%s reason=%s", s2[0] ? s2 : "?",
 			source ? source : "", reason ? reason : "");
-		g_shm.Write(MAC_EV_LOG, 0, MacTick(), MAC_SLOT_NONE, sid, line, (uint32_t)strlen(line));
+		g_shm.Write(L4AC_EV_LOG, 0, L4acTick(), L4AC_SLOT_NONE, sid, line, (uint32_t)strlen(line));
 	}
 
-	MacKickSteamID(sid, reason, "ban");
+	L4acKickSteamID(sid, reason, "ban");
 	return true;
 }
 
 // ClientConnect is the cheapest place to refuse a banned player: no entity is
 // spawned, no snapshot is sent.  Returns the rejection text, or nullptr.
-static const char *MacRejectReason(edict_t *pEntity)
+static const char *L4acRejectReason(edict_t *pEntity)
 {
 	if (!g_bans.Count() || !pEntity)
 	{
 		return nullptr;
 	}
-	uint64_t sid = MacSteamID(pEntity);
+	uint64_t sid = L4acSteamID(pEntity);
 	if (sid == 0)
 	{
 		return nullptr; // not authenticated yet; ClientPutInServer re-checks
@@ -527,7 +527,7 @@ static const char *MacRejectReason(edict_t *pEntity)
 	{
 		return nullptr;
 	}
-	MACLog("rejecting banned client slot=%d sid=%llu reason=%s", MacEdictIndex(pEntity),
+	L4AC_Log("rejecting banned client slot=%d sid=%llu reason=%s", L4acEdictIndex(pEntity),
 		(unsigned long long)sid, g_bans.ReasonFor(sid));
 	return "You are banned from this server";
 }
@@ -542,7 +542,7 @@ static const char *MacRejectReason(edict_t *pEntity)
 //   unban <steamid>            -- remove from the blacklist
 //   reload                     -- re-read bans.txt from disk
 //   ping                       -- liveness probe, logged only
-static void MacHandleCommand(char *line)
+static void L4acHandleCommand(char *line)
 {
 	while (*line == ' ' || *line == '\t')
 	{
@@ -576,21 +576,21 @@ static void MacHandleCommand(char *line)
 		{
 			_snprintf_s(g_kick_notice, sizeof(g_kick_notice), _TRUNCATE, "%s", "L4AC");
 		}
-		MACLog("command: notice set to \"%s\"", g_kick_notice);
+		L4AC_Log("command: notice set to \"%s\"", g_kick_notice);
 	}
 	else if (_stricmp(verb, "kick") == 0)
 	{
 		int slot = atoi(rest);
 		char *reason = strchr(rest, ' ');
-		MacKickSlot(slot, reason ? reason + 1 : "", "engine");
+		L4acKickSlot(slot, reason ? reason + 1 : "", "engine");
 	}
 	else if (_stricmp(verb, "kickmsg") == 0)
 	{
 		// kick with an explicit client-visible message (notice_reason = true)
 		int slot = atoi(rest);
 		char *msg = strchr(rest, ' ');
-		MACLog("command: kickmsg slot=%d msg=\"%s\"", slot, msg ? msg + 1 : "");
-		MacKickSlot(slot, "", "engine", msg ? msg + 1 : nullptr);
+		L4AC_Log("command: kickmsg slot=%d msg=\"%s\"", slot, msg ? msg + 1 : "");
+		L4acKickSlot(slot, "", "engine", msg ? msg + 1 : nullptr);
 	}
 	else if (_stricmp(verb, "ban") == 0)
 	{
@@ -600,38 +600,38 @@ static void MacHandleCommand(char *line)
 			*sp = '\0';
 		}
 		unsigned long long sid = 0;
-		if (MacParseSteamID(rest, &sid))
+		if (L4acParseSteamID(rest, &sid))
 		{
-			MacBanSteamID(sid, sp ? sp + 1 : "", "engine");
+			L4acBanSteamID(sid, sp ? sp + 1 : "", "engine");
 		}
 		else
 		{
-			MACLog("command: ban with bad steamid \"%s\"", rest);
+			L4AC_Log("command: ban with bad steamid \"%s\"", rest);
 		}
 	}
 	else if (_stricmp(verb, "unban") == 0)
 	{
 		unsigned long long sid = 0;
-		if (MacParseSteamID(rest, &sid))
+		if (L4acParseSteamID(rest, &sid))
 		{
 			bool ok = g_bans.Remove(sid);
-			MACLog("command: unban %llu -> %s (blacklist now %d)", sid, ok ? "removed" : "not present",
+			L4AC_Log("command: unban %llu -> %s (blacklist now %d)", sid, ok ? "removed" : "not present",
 				g_bans.Count());
 		}
 	}
 	else if (_stricmp(verb, "reload") == 0)
 	{
 		g_bans.Load();
-		MACLog("command: reloaded %s (%d entries)", g_bans.Path(), g_bans.Count());
+		L4AC_Log("command: reloaded %s (%d entries)", g_bans.Path(), g_bans.Count());
 	}
 	else if (_stricmp(verb, "ping") == 0)
 	{
-		MACLog("command: ping");
+		L4AC_Log("command: ping");
 	}
 	else if (_stricmp(verb, "raw") == 0)
 	{
 		// escape hatch for debugging: run an arbitrary server command
-		MACLog("command: raw \"%s\"", rest);
+		L4AC_Log("command: raw \"%s\"", rest);
 		if (g_engine && rest[0])
 		{
 			g_engine->ServerCommand(rest);
@@ -639,11 +639,11 @@ static void MacHandleCommand(char *line)
 	}
 	else
 	{
-		MACLog("command: unknown verb \"%s\"", verb);
+		L4AC_Log("command: unknown verb \"%s\"", verb);
 	}
 }
 
-static void MacPollCommands(int budget)
+static void L4acPollCommands(int budget)
 {
 	if (!g_cmd.IsOpen())
 	{
@@ -652,7 +652,7 @@ static void MacPollCommands(int budget)
 		if ((g_frames % 30) == 0)
 		{
 			g_cmd.Open();
-			MACLog("command ring: open=%d", g_cmd.IsOpen() ? 1 : 0);
+			L4AC_Log("command ring: open=%d", g_cmd.IsOpen() ? 1 : 0);
 		}
 		if (!g_cmd.IsOpen())
 		{
@@ -666,7 +666,7 @@ static void MacPollCommands(int budget)
 		{
 			break;
 		}
-		MacHandleCommand(line);
+		L4acHandleCommand(line);
 	}
 }
 
@@ -674,68 +674,68 @@ static void MacPollCommands(int budget)
 // in-server console commands (admin use; the detection process uses the ring)
 // ---------------------------------------------------------------------------
 
-static void Cmd_MacKickid(const CCommand &args)
+static void Cmd_L4acKickid(const CCommand &args)
 {
 	if (args.ArgC() < 2)
 	{
-		MACLog("mac_kickid: usage: mac_kickid <userid> [reason]");
+		L4AC_Log("mac_kickid: usage: mac_kickid <userid> [reason]");
 		return;
 	}
 	int userid = atoi(args.Arg(1));
-	int slot = MacSlotForUserID(userid);
+	int slot = L4acSlotForUserID(userid);
 	if (slot < 0)
 	{
-		MACLog("mac_kickid: no player with userid %d", userid);
+		L4AC_Log("mac_kickid: no player with userid %d", userid);
 		return;
 	}
-	MacKickSlot(slot, args.ArgC() > 2 ? args.Arg(2) : "manual", "admin");
+	L4acKickSlot(slot, args.ArgC() > 2 ? args.Arg(2) : "manual", "admin");
 }
 
-static void Cmd_MacBanid(const CCommand &args)
+static void Cmd_L4acBanid(const CCommand &args)
 {
 	if (args.ArgC() < 2)
 	{
-		MACLog("mac_banid: usage: mac_banid <userid> [reason]");
+		L4AC_Log("l4ac_banid: usage: l4ac_banid <userid> [reason]");
 		return;
 	}
 	int userid = atoi(args.Arg(1));
-	int slot = MacSlotForUserID(userid);
+	int slot = L4acSlotForUserID(userid);
 	if (slot < 0)
 	{
-		MACLog("mac_banid: no player with userid %d", userid);
+		L4AC_Log("l4ac_banid: no player with userid %d", userid);
 		return;
 	}
-	edict_t *e = MacEdictForSlot(slot);
-	uint64_t sid = e ? MacSteamID(e) : 0;
+	edict_t *e = L4acEdictForSlot(slot);
+	uint64_t sid = e ? L4acSteamID(e) : 0;
 	if (sid == 0)
 	{
-		MACLog("mac_banid: slot %d has no SteamID yet", slot);
+		L4AC_Log("l4ac_banid: slot %d has no SteamID yet", slot);
 		return;
 	}
-	MacBanSteamID(sid, args.ArgC() > 2 ? args.Arg(2) : "manual", "admin");
+	L4acBanSteamID(sid, args.ArgC() > 2 ? args.Arg(2) : "manual", "admin");
 }
 
-static void Cmd_MacUnban(const CCommand &args)
+static void Cmd_L4acUnban(const CCommand &args)
 {
 	if (args.ArgC() < 2)
 	{
-		MACLog("mac_unban: usage: mac_unban <steamid64|STEAM_1:y:z>");
+		L4AC_Log("mac_unban: usage: mac_unban <steamid64|STEAM_1:y:z>");
 		return;
 	}
 	unsigned long long sid = 0;
-	if (!MacParseSteamID(args.Arg(1), &sid))
+	if (!L4acParseSteamID(args.Arg(1), &sid))
 	{
-		MACLog("mac_unban: bad steamid \"%s\"", args.Arg(1));
+		L4AC_Log("mac_unban: bad steamid \"%s\"", args.Arg(1));
 		return;
 	}
 	bool ok = g_bans.Remove(sid);
-	MACLog("mac_unban %llu -> %s (blacklist now %d)", sid, ok ? "removed" : "not present", g_bans.Count());
+	L4AC_Log("mac_unban %llu -> %s (blacklist now %d)", sid, ok ? "removed" : "not present", g_bans.Count());
 }
 
-static void Cmd_MacBans(const CCommand &args)
+static void Cmd_L4acBans(const CCommand &args)
 {
 	(void)args;
-	MACLog("mac_bans: %d entr%s in %s", g_bans.Count(), g_bans.Count() == 1 ? "y" : "ies", g_bans.Path());
+	L4AC_Log("l4ac_bans: %d entr%s in %s", g_bans.Count(), g_bans.Count() == 1 ? "y" : "ies", g_bans.Path());
 	CGlobalVars *gv = g_SMAPI ? g_SMAPI->GetCGlobals() : nullptr;
 	for (int i = 1; i <= (int)g_maxclients && gv && gv->pEdicts; i++)
 	{
@@ -744,21 +744,21 @@ static void Cmd_MacBans(const CCommand &args)
 		{
 			continue;
 		}
-		uint64_t sid = MacSteamID(e);
+		uint64_t sid = L4acSteamID(e);
 		if (sid == 0)
 		{
 			continue;
 		}
-		char s2[MAC_STEAM2_LEN];
-		MacSteam64To2(sid, s2, sizeof(s2));
-		MACLog("mac_bans: slot=%d userid=%d %s", i, g_engine->GetPlayerUserId(e), s2);
+		char s2[L4AC_STEAM2_LEN];
+		L4acSteam64To2(sid, s2, sizeof(s2));
+		L4AC_Log("l4ac_bans: slot=%d userid=%d %s", i, g_engine->GetPlayerUserId(e), s2);
 	}
 }
 
-static ConCommand s_cmd_kickid("mac_kickid", Cmd_MacKickid, "L4AC: kick a player by userid", 0);
-static ConCommand s_cmd_banid("mac_banid", Cmd_MacBanid, "L4AC: ban a player's SteamID", 0);
-static ConCommand s_cmd_unban("mac_unban", Cmd_MacUnban, "L4AC: remove a SteamID from the blacklist", 0);
-static ConCommand s_cmd_bans("mac_bans", Cmd_MacBans, "L4AC: list the blacklist / connected SteamIDs", 0);
+static ConCommand s_cmd_kickid("mac_kickid", Cmd_L4acKickid, "L4AC: kick a player by userid", 0);
+static ConCommand s_cmd_banid("l4ac_banid", Cmd_L4acBanid, "L4AC: ban a player's SteamID", 0);
+static ConCommand s_cmd_unban("mac_unban", Cmd_L4acUnban, "L4AC: remove a SteamID from the blacklist", 0);
+static ConCommand s_cmd_bans("l4ac_bans", Cmd_L4acBans, "L4AC: list the blacklist / connected SteamIDs", 0);
 
 // ---------------------------------------------------------------------------
 // hooks
@@ -828,12 +828,12 @@ bool L4ACPlugin::Load(PluginId id, ISmmAPI *ismm, char *error, size_t maxlen, bo
 	int api_major = 0, api_minor = 0, plvers = 0, plmin = 0;
 	ismm->GetApiVersions(api_major, api_minor, plvers, plmin);
 
-	MACLog("=================== L4AC Load ===================");
-	MACLog("mm api       : %d:%d  plugin api %d (min %d)", api_major, api_minor, plvers, plmin);
-	MACLog("source engine: %d", ismm->GetSourceEngineBuild());
-	MACLog("base dir     : %s", ismm->GetBaseDir());
-	MACLog("late load    : %d", (int)late);
-	MACLog("sourcehook   : %p", (void *)g_SHPtr);
+	L4AC_Log("=================== L4AC Load ===================");
+	L4AC_Log("mm api       : %d:%d  plugin api %d (min %d)", api_major, api_minor, plvers, plmin);
+	L4AC_Log("source engine: %d", ismm->GetSourceEngineBuild());
+	L4AC_Log("base dir     : %s", ismm->GetBaseDir());
+	L4AC_Log("late load    : %d", (int)late);
+	L4AC_Log("sourcehook   : %p", (void *)g_SHPtr);
 
 	if (!g_SHPtr)
 	{
@@ -847,7 +847,7 @@ bool L4ACPlugin::Load(PluginId id, ISmmAPI *ismm, char *error, size_t maxlen, bo
 	if (!g_engine)
 	{
 		_snprintf_s(error, maxlen, _TRUNCATE, "could not get %s", INTERFACEVERSION_VENGINESERVER);
-		MACLog("FATAL: %s missing (ret=%d)", INTERFACEVERSION_VENGINESERVER, ret);
+		L4AC_Log("FATAL: %s missing (ret=%d)", INTERFACEVERSION_VENGINESERVER, ret);
 		return false;
 	}
 
@@ -860,7 +860,7 @@ bool L4ACPlugin::Load(PluginId id, ISmmAPI *ismm, char *error, size_t maxlen, bo
 	g_gamedll = (IServerGameDLL *)ismm->GetServerFactory(false)(INTERFACEVERSION_SERVERGAMEDLL, &ret);
 	g_gameclients = (IServerGameClients *)ismm->GetServerFactory(false)(INTERFACEVERSION_SERVERGAMECLIENTS, &ret);
 
-	MACLog("engine=%p cvar=%p gamedll=%p gameclients=%p",
+	L4AC_Log("engine=%p cvar=%p gamedll=%p gameclients=%p",
 		(void *)g_engine, (void *)g_cvar, (void *)g_gamedll, (void *)g_gameclients);
 
 	if (!g_gamedll || !g_gameclients)
@@ -878,20 +878,20 @@ bool L4ACPlugin::Load(PluginId id, ISmmAPI *ismm, char *error, size_t maxlen, bo
 	{
 		g_shm.UpdateServerInfo("", 0, 1.0f / 30.0f, 0, 0);
 		g_shm.Heartbeat();
-		MAC_CONLOG("shm created: name=%s capacity=%u pid=%lu", g_shm.Name(), g_shm.Capacity(), GetCurrentProcessId());
+		L4AC_CONLOG("shm created: name=%s capacity=%u pid=%lu", g_shm.Name(), g_shm.Capacity(), GetCurrentProcessId());
 	}
 	else if (g_shm.Conflicted())
 	{
 		// Another dedicated server on this box is already publishing into the
 		// single L4AC mapping, or a different protocol version owns the name.
 		// Running without shared memory is safer than wiping the live ring.
-		MAC_CONLOG("shm REFUSED: %s is owned by another live producer (or an "
+		L4AC_CONLOG("shm REFUSED: %s is owned by another live producer (or an "
 			"incompatible version); this server runs without the external detector",
 			g_shm.Name());
 	}
 	else
 	{
-		MAC_CONLOG("shm CREATE FAILED err=%lu", GetLastError());
+		L4AC_CONLOG("shm CREATE FAILED err=%lu", GetLastError());
 	}
 
 	// ---- permanent blacklist + reverse command channel ----
@@ -903,15 +903,15 @@ bool L4ACPlugin::Load(PluginId id, ISmmAPI *ismm, char *error, size_t maxlen, bo
 		CreateDirectoryA(bansdir, nullptr);
 		g_bans.SetPath(banspath);
 		g_bans.Load();
-		MACLog("blacklist: %s (%d entries)", g_bans.Path(), g_bans.Count());
+		L4AC_Log("blacklist: %s (%d entries)", g_bans.Path(), g_bans.Count());
 
 		if (g_cmd.Open())
 		{
-			MACLog("command ring: %s attached", MacCmdName());
+			L4AC_Log("command ring: %s attached", L4acCmdName());
 		}
 		else
 		{
-			MACLog("command ring: %s not present yet (the detector creates it)", MacCmdName());
+			L4AC_Log("command ring: %s not present yet (the detector creates it)", L4acCmdName());
 		}
 
 		if (g_cvar)
@@ -921,7 +921,7 @@ bool L4ACPlugin::Load(PluginId id, ISmmAPI *ismm, char *error, size_t maxlen, bo
 			g_cvar->RegisterConCommand(&s_cmd_unban);
 			g_cvar->RegisterConCommand(&s_cmd_bans);
 			g_cmds_registered = true;
-			MACLog("console commands: mac_kickid mac_banid mac_unban mac_bans");
+			L4AC_Log("console commands: mac_kickid l4ac_banid mac_unban l4ac_bans");
 		}
 	}
 
@@ -937,24 +937,24 @@ bool L4ACPlugin::Load(PluginId id, ISmmAPI *ismm, char *error, size_t maxlen, bo
 	int h9 = SH_ADD_HOOK_MEMFUNC(IServerGameClients, ProcessUsercmds, g_gameclients, this, &L4ACPlugin::Hook_ProcessUsercmds, false);
 	g_hooks_added = true;
 
-	MACLog("hook add: GameFrame=%d ClientCommand=%d LevelInit=%d ServerActivate=%d PreClientUpdate=%d "
+	L4AC_Log("hook add: GameFrame=%d ClientCommand=%d LevelInit=%d ServerActivate=%d PreClientUpdate=%d "
 		"ClientConnect=%d ClientDisconnect=%d PutInServer=%d ProcessUsercmds=%d (ids 0=fail)",
 		h1, h2, h3, h4, h5, h6, h7, h8, h9);
 
 	// dump the live vtable so we can see whether the patch landed on the object the engine uses
 	{
 		void **vt = *(void ***)g_gamedll;
-		MACLog("gamedll=%p vptr=%p  [0]=%p [1]=%p [2]=%p [3]=%p [4]=%p [5]=%p",
+		L4AC_Log("gamedll=%p vptr=%p  [0]=%p [1]=%p [2]=%p [3]=%p [4]=%p [5]=%p",
 			(void *)g_gamedll, (void *)vt,
 			vt[0], vt[1], vt[2], vt[3], vt[4], vt[5]);
 
 		HMODULE self = nullptr;
 		GetModuleHandleExA(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
 			(LPCSTR)&CreateInterface, &self);
-		MACLog("l4ac_mm.dll base=%p", (void *)self);
+		L4AC_Log("l4ac_mm.dll base=%p", (void *)self);
 	}
 
-	MAC_CONLOG("loaded, hooks installed (GameFrame=%d ClientCommand=%d LevelInit=%d ServerActivate=%d)",
+	L4AC_CONLOG("loaded, hooks installed (GameFrame=%d ClientCommand=%d LevelInit=%d ServerActivate=%d)",
 		h1, h2, h3, h4);
 
 	return true;
@@ -986,7 +986,7 @@ bool L4ACPlugin::Unload(char *error, size_t maxlen)
 		g_hooks_added = false;
 	}
 
-	MAC_CONLOG("unloaded after %llu frames / %llu client commands", g_frames, g_commands);
+	L4AC_CONLOG("unloaded after %llu frames / %llu client commands", g_frames, g_commands);
 	// Tell a still-attached detector that this producer is gone, so it closes
 	// every session instead of treating the last ring contents as live.
 	g_shm.Shutdown();
@@ -996,7 +996,7 @@ bool L4ACPlugin::Unload(char *error, size_t maxlen)
 
 void L4ACPlugin::AllPluginsLoaded()
 {
-	MAC_CONLOG("AllPluginsLoaded, %llu frames so far", g_frames);
+	L4AC_CONLOG("AllPluginsLoaded, %llu frames so far", g_frames);
 }
 
 // ---------------------------------------------------------------------------
@@ -1005,13 +1005,13 @@ void L4ACPlugin::AllPluginsLoaded()
 
 bool L4ACPlugin::Hook_LevelInit(char const *map, char const *ents, char const *old, char const *land, bool load, bool bg)
 {
-	MAC_CONLOG("LevelInit map=%s load=%d bg=%d (frames=%llu)", map ? map : "?", (int)load, (int)bg, g_frames);
+	L4AC_CONLOG("LevelInit map=%s load=%d bg=%d (frames=%llu)", map ? map : "?", (int)load, (int)bg, g_frames);
 
 	if (map)
 	{
 		_snprintf_s(g_mapname, sizeof(g_mapname), _TRUNCATE, "%s", map);
 		g_shm.UpdateServerInfo(g_mapname, 0, 1.0f / 30.0f, 0, 0);
-		g_shm.Write(MAC_EV_LEVEL_INIT, 0, MacTick(), MAC_SLOT_SERVER, 0, map, (uint32_t)strlen(map));
+		g_shm.Write(L4AC_EV_LEVEL_INIT, 0, L4acTick(), L4AC_SLOT_SERVER, 0, map, (uint32_t)strlen(map));
 		g_shm.Heartbeat();
 	}
 
@@ -1020,7 +1020,7 @@ bool L4ACPlugin::Hook_LevelInit(char const *map, char const *ents, char const *o
 
 void L4ACPlugin::Hook_ServerActivate(edict_t *edicts, int count, int maxclients)
 {
-	MAC_CONLOG("ServerActivate edicts=%d maxclients=%d (frames=%llu)", count, maxclients, g_frames);
+	L4AC_CONLOG("ServerActivate edicts=%d maxclients=%d (frames=%llu)", count, maxclients, g_frames);
 
 	ForceHibernateOff();
 
@@ -1029,7 +1029,7 @@ void L4ACPlugin::Hook_ServerActivate(edict_t *edicts, int count, int maxclients)
 	{
 		char info[64];
 		_snprintf_s(info, sizeof(info), _TRUNCATE, "edicts=%d maxclients=%d", count, maxclients);
-		g_shm.Write(MAC_EV_SERVER_ACTIVATE, 0, MacTick(), MAC_SLOT_SERVER, 0, info, (uint32_t)strlen(info));
+		g_shm.Write(L4AC_EV_SERVER_ACTIVATE, 0, L4acTick(), L4AC_SLOT_SERVER, 0, info, (uint32_t)strlen(info));
 	}
 	g_shm.Heartbeat();
 
@@ -1041,22 +1041,22 @@ void L4ACPlugin::Hook_PreClientUpdate(bool simulating)
 	static unsigned long long pc = 0;
 	if (++pc <= 3 || (pc % 120) == 0)
 	{
-		MAC_CONLOG("PreClientUpdate %llu simulating=%d frames=%llu", pc, (int)simulating, g_frames);
+		L4AC_CONLOG("PreClientUpdate %llu simulating=%d frames=%llu", pc, (int)simulating, g_frames);
 	}
 	RETURN_META(MRES_IGNORED);
 }
 
 void L4ACPlugin::Hook_GameFrame(bool simulating)
 {
-	double t0 = MacQpc();
+	double t0 = L4acQpc();
 	g_frames++;
 	EmitEyeSnapshot();
-	double t_eye = MacQpc();
+	double t_eye = L4acQpc();
 
 	// Cheap: one volatile read when the ring is empty. The detector pushes at
 	// most a handful of admin commands per round.
-	MacPollCommands(4);
-	double t_poll = MacQpc();
+	L4acPollCommands(4);
+	double t_poll = L4acQpc();
 
 	// 1 Hz heartbeat + server info refresh; the reader uses the heartbeat to
 	// tell "server gone" from "server idle".
@@ -1072,21 +1072,21 @@ void L4ACPlugin::Hook_GameFrame(bool simulating)
 
 	if (g_frames <= 3)
 	{
-		MAC_CONLOG("first frame %llu simulating=%d", g_frames, (int)simulating);
+		L4AC_CONLOG("first frame %llu simulating=%d", g_frames, (int)simulating);
 	}
 	else if (g_frames - g_last_log_frame >= 60)
 	{
 		g_last_log_frame = g_frames;
-		MAC_CONLOG("frames=%llu commands=%llu simulating=%d", g_frames, g_commands, (int)simulating);
+		L4AC_CONLOG("frames=%llu commands=%llu simulating=%d", g_frames, g_commands, (int)simulating);
 	}
 
 	g_prof_eye_ms += (t_eye - t0);
 	g_prof_poll_ms += (t_poll - t_eye);
-	g_prof_frame_ms += (MacQpc() - t0);
+	g_prof_frame_ms += (L4acQpc() - t0);
 	g_prof_n++;
 	if ((g_frames % 300) == 0)
 	{
-		MacProfFlush();
+		L4acProfFlush();
 	}
 
 	RETURN_META(MRES_IGNORED);
@@ -1094,24 +1094,24 @@ void L4ACPlugin::Hook_GameFrame(bool simulating)
 
 void L4ACPlugin::Hook_ClientCommand(edict_t *pEntity, const CCommand &args)
 {
-	double t0 = MacQpc();
+	double t0 = L4acQpc();
 	g_commands++;
 
 	const char *cmd = args.ArgC() > 0 ? args.Arg(0) : "";
-	int idx = MacEdictIndex(pEntity);
-	MacEmitPlayerInfo(pEntity);
+	int idx = L4acEdictIndex(pEntity);
+	L4acEmitPlayerInfo(pEntity);
 
 	if (g_commands <= 200)
 	{
-		MAC_CONLOG("ClientCommand[%d] player=%d cmd=\"%s\" argc=%d", (int)g_commands, idx, cmd, args.ArgC());
+		L4AC_CONLOG("ClientCommand[%d] player=%d cmd=\"%s\" argc=%d", (int)g_commands, idx, cmd, args.ArgC());
 	}
 
 	if (g_shm.IsOpen())
 	{
 		char line[256];
 		_snprintf_s(line, sizeof(line), _TRUNCATE, "cmd=%s argc=%d", cmd, args.ArgC());
-		g_shm.Write(MAC_EV_CLIENT_COMMAND, 0, MacTick(), (idx >= 0) ? (uint32_t)idx : MAC_SLOT_NONE,
-			MacSteamID(pEntity), line, (uint32_t)strlen(line));
+		g_shm.Write(L4AC_EV_CLIENT_COMMAND, 0, L4acTick(), (idx >= 0) ? (uint32_t)idx : L4AC_SLOT_NONE,
+			L4acSteamID(pEntity), line, (uint32_t)strlen(line));
 	}
 
 	RETURN_META(MRES_IGNORED);
@@ -1124,13 +1124,13 @@ void L4ACPlugin::Hook_ClientCommand(edict_t *pEntity, const CCommand &args)
 bool L4ACPlugin::Hook_ClientConnect(edict_t *pEntity, const char *pszName, const char *pszAddress,
 	char *reject, int maxrejectlen)
 {
-	int idx = MacEdictIndex(pEntity);
-	MAC_CONLOG("ClientConnect slot=%d name=%s addr=%s", idx, pszName ? pszName : "?", pszAddress ? pszAddress : "?");
+	int idx = L4acEdictIndex(pEntity);
+	L4AC_CONLOG("ClientConnect slot=%d name=%s addr=%s", idx, pszName ? pszName : "?", pszAddress ? pszAddress : "?");
 
 	// Blacklist: refuse before anything is spawned or snapshotted.
-	if (const char *why = MacRejectReason(pEntity))
+	if (const char *why = L4acRejectReason(pEntity))
 	{
-		MAC_CONLOG("ClientConnect REJECTED slot=%d (%s)", idx, why);
+		L4AC_CONLOG("ClientConnect REJECTED slot=%d (%s)", idx, why);
 		if (reject && maxrejectlen > 0)
 		{
 			_snprintf_s(reject, (size_t)maxrejectlen, _TRUNCATE, "%s", why);
@@ -1142,7 +1142,7 @@ bool L4ACPlugin::Hook_ClientConnect(edict_t *pEntity, const char *pszName, const
 	{
 		char line[256];
 		_snprintf_s(line, sizeof(line), _TRUNCATE, "name=%s addr=%s", pszName ? pszName : "?", pszAddress ? pszAddress : "?");
-		g_shm.Write(MAC_EV_PLAYER_CONNECT, 0, MacTick(), (idx >= 0) ? (uint32_t)idx : MAC_SLOT_NONE, 0,
+		g_shm.Write(L4AC_EV_PLAYER_CONNECT, 0, L4acTick(), (idx >= 0) ? (uint32_t)idx : L4AC_SLOT_NONE, 0,
 			line, (uint32_t)strlen(line));
 	}
 
@@ -1151,8 +1151,8 @@ bool L4ACPlugin::Hook_ClientConnect(edict_t *pEntity, const char *pszName, const
 
 void L4ACPlugin::Hook_ClientDisconnect(edict_t *pEntity)
 {
-	int idx = MacEdictIndex(pEntity);
-	MAC_CONLOG("ClientDisconnect slot=%d", idx);
+	int idx = L4acEdictIndex(pEntity);
+	L4AC_CONLOG("ClientDisconnect slot=%d", idx);
 
 	if (idx > 0 && idx < 256 && g_player_slot[idx])
 	{
@@ -1168,7 +1168,7 @@ void L4ACPlugin::Hook_ClientDisconnect(edict_t *pEntity)
 	{
 		char line[64];
 		_snprintf_s(line, sizeof(line), _TRUNCATE, "slot=%d", idx);
-		g_shm.Write(MAC_EV_PLAYER_DISCONNECT, 0, MacTick(), (idx >= 0) ? (uint32_t)idx : MAC_SLOT_NONE, 0,
+		g_shm.Write(L4AC_EV_PLAYER_DISCONNECT, 0, L4acTick(), (idx >= 0) ? (uint32_t)idx : L4AC_SLOT_NONE, 0,
 			line, (uint32_t)strlen(line));
 	}
 
@@ -1177,8 +1177,8 @@ void L4ACPlugin::Hook_ClientDisconnect(edict_t *pEntity)
 
 void L4ACPlugin::Hook_ClientPutInServer(edict_t *pEntity, char const *playername)
 {
-	int idx = MacEdictIndex(pEntity);
-	MAC_CONLOG("ClientPutInServer slot=%d name=%s", idx, playername ? playername : "?");
+	int idx = L4acEdictIndex(pEntity);
+	L4AC_CONLOG("ClientPutInServer slot=%d name=%s", idx, playername ? playername : "?");
 
 	if (idx > 0 && idx < 256 && !g_player_slot[idx])
 	{
@@ -1189,16 +1189,16 @@ void L4ACPlugin::Hook_ClientPutInServer(edict_t *pEntity, char const *playername
 	// now that the client is fully in the game GetPlayerInfo() has the
 	// authoritative name + SteamID64; everything else keys off this record
 	char nm[96];
-	MacPlayerName(pEntity, nm, sizeof(nm));
-	uint64_t sid = MacSteamID(pEntity);
-	MAC_CONLOG("ClientPutInServer ident slot=%d name=%s sid=%llu", idx, nm, (unsigned long long)sid);
+	L4acPlayerName(pEntity, nm, sizeof(nm));
+	uint64_t sid = L4acSteamID(pEntity);
+	L4AC_CONLOG("ClientPutInServer ident slot=%d name=%s sid=%llu", idx, nm, (unsigned long long)sid);
 	g_ident_ms[idx > 0 && idx < 256 ? idx : 0] = 0; // force an immediate PLAYER_INFO emit
 
 	// Second blacklist chance: at ClientConnect the SteamID may not have been
 	// available yet, so a banned player can slip in as "unauthenticated".
 	if (sid != 0 && g_bans.Contains(sid))
 	{
-		MAC_CONLOG("ClientPutInServer REJECTED slot=%d sid=%llu reason=%s", idx,
+		L4AC_CONLOG("ClientPutInServer REJECTED slot=%d sid=%llu reason=%s", idx,
 			(unsigned long long)sid, g_bans.ReasonFor(sid));
 		char cmd[256];
 		int userid = g_engine->GetPlayerUserId(pEntity);
@@ -1211,7 +1211,7 @@ void L4ACPlugin::Hook_ClientPutInServer(edict_t *pEntity, char const *playername
 	{
 		char line[192];
 		_snprintf_s(line, sizeof(line), _TRUNCATE, "name=%s sid=%llu", nm, (unsigned long long)sid);
-		g_shm.Write(MAC_EV_PLAYER_INFO, 0, MacTick(), (idx >= 0) ? (uint32_t)idx : MAC_SLOT_NONE,
+		g_shm.Write(L4AC_EV_PLAYER_INFO, 0, L4acTick(), (idx >= 0) ? (uint32_t)idx : L4AC_SLOT_NONE,
 			sid, line, (uint32_t)strlen(line));
 	}
 
@@ -1221,16 +1221,16 @@ void L4ACPlugin::Hook_ClientPutInServer(edict_t *pEntity, char const *playername
 float L4ACPlugin::Hook_ProcessUsercmds(edict_t *player, bf_read *buf, int numcmds, int totalcmds,
 	int dropped_packets, bool ignore, bool paused)
 {
-	double t0 = MacQpc();
+	double t0 = L4acQpc();
 	// Cheapest place to observe client command rate / dropped packets without
 	// decoding the usercmd bit stream.
 	static unsigned long long batches = 0;
 	batches++;
 
-	int idx = MacEdictIndex(player);
+	int idx = L4acEdictIndex(player);
 	if (batches <= 200)
 	{
-		MAC_CONLOG("ProcessUsercmds[%llu] slot=%d numcmds=%d total=%d dropped=%d ignore=%d paused=%d",
+		L4AC_CONLOG("ProcessUsercmds[%llu] slot=%d numcmds=%d total=%d dropped=%d ignore=%d paused=%d",
 			batches, idx, numcmds, totalcmds, dropped_packets, (int)ignore, (int)paused);
 	}
 
@@ -1238,7 +1238,7 @@ float L4ACPlugin::Hook_ProcessUsercmds(edict_t *player, bf_read *buf, int numcmd
 	{
 		char line[160];
 		_snprintf_s(line, sizeof(line), _TRUNCATE, "numcmds=%d total=%d dropped=%d", numcmds, totalcmds, dropped_packets);
-		g_shm.Write(MAC_EV_USERCMD_BATCH, 0, MacTick(), (idx >= 0) ? (uint32_t)idx : MAC_SLOT_NONE, 0,
+		g_shm.Write(L4AC_EV_USERCMD_BATCH, 0, L4acTick(), (idx >= 0) ? (uint32_t)idx : L4AC_SLOT_NONE, 0,
 			line, (uint32_t)strlen(line));
 	}
 
@@ -1249,14 +1249,14 @@ float L4ACPlugin::Hook_ProcessUsercmds(edict_t *player, bf_read *buf, int numcmd
 	{
 		int startbit = buf->GetNumBitsRead();
 
-		MacUserCmd cmds[64];
-		MacUserCmd nullcmd;
-		MacResetUserCmd(&nullcmd);
+		L4acUserCmd cmds[64];
+		L4acUserCmd nullcmd;
+		L4acResetUserCmd(&nullcmd);
 
-		const MacUserCmd *from = &nullcmd;
+		const L4acUserCmd *from = &nullcmd;
 		for (int i = totalcmds - 1; i >= 0; i--)
 		{
-			MacReadUserCmd(buf, &cmds[i], from);
+			L4acReadUserCmd(buf, &cmds[i], from);
 			from = &cmds[i];
 		}
 
@@ -1265,7 +1265,7 @@ float L4ACPlugin::Hook_ProcessUsercmds(edict_t *player, bf_read *buf, int numcmd
 
 		if (ok)
 		{
-			uint64_t sid = MacSteamID(player);
+			uint64_t sid = L4acSteamID(player);
 			int emit = (numcmds > 0) ? numcmds : 0;
 			if (emit > totalcmds)
 			{
@@ -1295,10 +1295,10 @@ float L4ACPlugin::Hook_ProcessUsercmds(edict_t *player, bf_read *buf, int numcmd
 			for (int k = 0; k < emit; k++)
 			{
 				int i = order[k];
-				MacUserCmd *c = &cmds[i];
+				L4acUserCmd *c = &cmds[i];
 				if (batches <= 20)
 				{
-					MAC_CONLOG("  usercmd[%d] n=%d t=%d va=%.2f,%.2f,%.2f mv=%.0f,%.0f,%.0f b=0x%08X i=%d w=%d md=%d,%d",
+					L4AC_CONLOG("  usercmd[%d] n=%d t=%d va=%.2f,%.2f,%.2f mv=%.0f,%.0f,%.0f b=0x%08X i=%d w=%d md=%d,%d",
 						i, c->command_number, c->tick_count,
 						c->viewangles[0], c->viewangles[1], c->viewangles[2],
 						c->forwardmove, c->sidemove, c->upmove,
@@ -1317,13 +1317,13 @@ float L4ACPlugin::Hook_ProcessUsercmds(edict_t *player, bf_read *buf, int numcmd
 					c->forwardmove, c->sidemove, c->upmove,
 					c->buttons, (int)c->impulse, c->weaponselect, c->weaponsubtype,
 					c->mousedx, c->mousedy);
-				g_shm.Write(MAC_EV_USERCMD, 0, (uint32_t)(c->tick_count > 0 ? c->tick_count : MacTick()),
-					(idx >= 0) ? (uint32_t)idx : MAC_SLOT_NONE, sid, line, (uint32_t)strlen(line));
+				g_shm.Write(L4AC_EV_USERCMD, 0, (uint32_t)(c->tick_count > 0 ? c->tick_count : L4acTick()),
+					(idx >= 0) ? (uint32_t)idx : L4AC_SLOT_NONE, sid, line, (uint32_t)strlen(line));
 			}
 		}
 	}
 
-	double dt = MacQpc() - t0;
+	double dt = L4acQpc() - t0;
 	g_prof_uc_ms += dt;
 	if (dt > g_prof_uc_max_ms)
 	{

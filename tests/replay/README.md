@@ -47,12 +47,6 @@ regression verdict. A case whose `session` file is missing is an error, never a
 pass.
 
 ## Provenance of the checked-in recordings
-
-The recordings were cut from the two real 2026-11-29 captures in
-`C:\Community\captures\2026-11-29\` (`session.jsonl`,
-`session-2026-11-29-cheat.jsonl`); nothing here was hand-written or adjusted to
-make a case pass. `slice_session.mjs` performed the cut:
-
 ```
 node tests/replay/slice_session.mjs --input <capture.jsonl> \
     --start <event index> --length <events> --out <case>/session.jsonl
