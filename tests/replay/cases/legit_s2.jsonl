@@ -1,0 +1,604 @@
+{"t":99820125,"seq":208,"type":"PLAYER_INFO","slot":2,"tick":157,"ts":99820125,"text":"name=Ellis sid=0 bot=1"}
+{"t":99820125,"seq":208,"type":"PLAYER_INFO","slot":3,"tick":157,"ts":99820125,"text":"name=Rochelle sid=0 bot=1"}
+{"t":99820140,"seq":208,"type":"PLAYER_INFO","slot":4,"tick":157,"ts":99820140,"text":"name=Coach sid=0 bot=1"}
+{"t":99820281,"seq":218,"type":"PLAYER_EYE","slot":2,"tick":160,"ts":99820281,"text":"eye=2064.0,-448.0,2.0 va=0.0,180.0,0.0 bot=1 dead=0"}
+{"t":99820765,"seq":236,"type":"PLAYER_EYE","slot":2,"tick":166,"ts":99820765,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99820968,"seq":252,"type":"PLAYER_EYE","slot":2,"tick":172,"ts":99820968,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99821156,"seq":266,"type":"PLAYER_EYE","slot":2,"tick":178,"ts":99821156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99821375,"seq":283,"type":"PLAYER_INFO","slot":1,"tick":184,"ts":99821375,"text":"name=5tvpidX1nxin sid=76561199076664128 bot=0"}
+{"t":99821375,"seq":283,"type":"PLAYER_EYE","slot":2,"tick":184,"ts":99821375,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99821562,"seq":299,"type":"PLAYER_EYE","slot":2,"tick":190,"ts":99821562,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99821765,"seq":315,"type":"PLAYER_EYE","slot":2,"tick":196,"ts":99821765,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99821953,"seq":331,"type":"PLAYER_EYE","slot":2,"tick":202,"ts":99821953,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99822156,"seq":347,"type":"PLAYER_EYE","slot":2,"tick":208,"ts":99822156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99822359,"seq":363,"type":"PLAYER_EYE","slot":2,"tick":214,"ts":99822359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99822562,"seq":379,"type":"PLAYER_EYE","slot":2,"tick":220,"ts":99822562,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99822750,"seq":395,"type":"PLAYER_EYE","slot":2,"tick":226,"ts":99822750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99822953,"seq":411,"type":"PLAYER_EYE","slot":2,"tick":232,"ts":99822953,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99823156,"seq":427,"type":"PLAYER_EYE","slot":2,"tick":238,"ts":99823156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99823343,"seq":443,"type":"PLAYER_EYE","slot":2,"tick":244,"ts":99823343,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99823546,"seq":459,"type":"PLAYER_EYE","slot":2,"tick":250,"ts":99823546,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99823750,"seq":475,"type":"PLAYER_EYE","slot":2,"tick":256,"ts":99823750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99823953,"seq":491,"type":"PLAYER_EYE","slot":2,"tick":262,"ts":99823953,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99824156,"seq":507,"type":"PLAYER_EYE","slot":2,"tick":268,"ts":99824156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99824343,"seq":523,"type":"PLAYER_EYE","slot":2,"tick":274,"ts":99824343,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99824546,"seq":539,"type":"PLAYER_EYE","slot":2,"tick":280,"ts":99824546,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99824750,"seq":555,"type":"PLAYER_EYE","slot":2,"tick":286,"ts":99824750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99824968,"seq":571,"type":"PLAYER_EYE","slot":2,"tick":292,"ts":99824968,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99825156,"seq":590,"type":"PLAYER_INFO","slot":2,"tick":298,"ts":99825156,"text":"name=Ellis sid=0 bot=1"}
+{"t":99825156,"seq":590,"type":"PLAYER_EYE","slot":2,"tick":298,"ts":99825156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99825156,"seq":590,"type":"PLAYER_INFO","slot":3,"tick":298,"ts":99825156,"text":"name=Rochelle sid=0 bot=1"}
+{"t":99825156,"seq":590,"type":"PLAYER_INFO","slot":4,"tick":298,"ts":99825156,"text":"name=Coach sid=0 bot=1"}
+{"t":99825359,"seq":606,"type":"PLAYER_EYE","slot":2,"tick":304,"ts":99825359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99825562,"seq":622,"type":"PLAYER_EYE","slot":2,"tick":310,"ts":99825562,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99825750,"seq":638,"type":"PLAYER_EYE","slot":2,"tick":316,"ts":99825750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99825953,"seq":654,"type":"PLAYER_EYE","slot":2,"tick":322,"ts":99825953,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99826156,"seq":670,"type":"PLAYER_EYE","slot":2,"tick":328,"ts":99826156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99826343,"seq":686,"type":"PLAYER_EYE","slot":2,"tick":334,"ts":99826343,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99826546,"seq":703,"type":"PLAYER_INFO","slot":1,"tick":340,"ts":99826546,"text":"name=5tvpidX1nxin sid=76561199076664128 bot=0"}
+{"t":99826546,"seq":703,"type":"PLAYER_EYE","slot":2,"tick":340,"ts":99826546,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99826765,"seq":719,"type":"PLAYER_EYE","slot":2,"tick":346,"ts":99826765,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99826968,"seq":735,"type":"PLAYER_EYE","slot":2,"tick":352,"ts":99826968,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99827156,"seq":751,"type":"PLAYER_EYE","slot":2,"tick":358,"ts":99827156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99827359,"seq":767,"type":"PLAYER_EYE","slot":2,"tick":364,"ts":99827359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99827562,"seq":785,"type":"PLAYER_EYE","slot":2,"tick":370,"ts":99827562,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99827750,"seq":799,"type":"PLAYER_EYE","slot":2,"tick":376,"ts":99827750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99827953,"seq":815,"type":"PLAYER_EYE","slot":2,"tick":382,"ts":99827953,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99828156,"seq":831,"type":"PLAYER_EYE","slot":2,"tick":388,"ts":99828156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99828343,"seq":847,"type":"PLAYER_EYE","slot":2,"tick":394,"ts":99828343,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99828562,"seq":863,"type":"PLAYER_EYE","slot":2,"tick":400,"ts":99828562,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99828750,"seq":879,"type":"PLAYER_EYE","slot":2,"tick":406,"ts":99828750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99828953,"seq":895,"type":"PLAYER_EYE","slot":2,"tick":412,"ts":99828953,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99829156,"seq":911,"type":"PLAYER_EYE","slot":2,"tick":418,"ts":99829156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99829359,"seq":927,"type":"PLAYER_EYE","slot":2,"tick":424,"ts":99829359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99829546,"seq":943,"type":"PLAYER_EYE","slot":2,"tick":430,"ts":99829546,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99829750,"seq":959,"type":"PLAYER_EYE","slot":2,"tick":436,"ts":99829750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99829953,"seq":975,"type":"PLAYER_EYE","slot":2,"tick":442,"ts":99829953,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99830156,"seq":994,"type":"PLAYER_INFO","slot":2,"tick":448,"ts":99830156,"text":"name=Ellis sid=0 bot=1"}
+{"t":99830156,"seq":994,"type":"PLAYER_EYE","slot":2,"tick":448,"ts":99830156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99830156,"seq":994,"type":"PLAYER_INFO","slot":3,"tick":448,"ts":99830156,"text":"name=Rochelle sid=0 bot=1"}
+{"t":99830156,"seq":994,"type":"PLAYER_INFO","slot":4,"tick":448,"ts":99830156,"text":"name=Coach sid=0 bot=1"}
+{"t":99830359,"seq":1010,"type":"PLAYER_EYE","slot":2,"tick":454,"ts":99830359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99830546,"seq":1026,"type":"PLAYER_EYE","slot":2,"tick":460,"ts":99830546,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99830750,"seq":1042,"type":"PLAYER_EYE","slot":2,"tick":466,"ts":99830750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99830953,"seq":1058,"type":"PLAYER_EYE","slot":2,"tick":472,"ts":99830953,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99831171,"seq":1074,"type":"PLAYER_EYE","slot":2,"tick":478,"ts":99831171,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99831343,"seq":1090,"type":"PLAYER_EYE","slot":2,"tick":484,"ts":99831343,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99831546,"seq":1107,"type":"PLAYER_INFO","slot":1,"tick":490,"ts":99831546,"text":"name=5tvpidX1nxin sid=76561199076664128 bot=0"}
+{"t":99831546,"seq":1107,"type":"PLAYER_EYE","slot":2,"tick":490,"ts":99831546,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99831750,"seq":1123,"type":"PLAYER_EYE","slot":2,"tick":496,"ts":99831750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99831953,"seq":1139,"type":"PLAYER_EYE","slot":2,"tick":502,"ts":99831953,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99832171,"seq":1157,"type":"PLAYER_EYE","slot":2,"tick":508,"ts":99832171,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99832343,"seq":1171,"type":"PLAYER_EYE","slot":2,"tick":514,"ts":99832343,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99832562,"seq":1196,"type":"PLAYER_EYE","slot":2,"tick":520,"ts":99832562,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99832750,"seq":1212,"type":"PLAYER_EYE","slot":2,"tick":526,"ts":99832750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99832968,"seq":1234,"type":"PLAYER_EYE","slot":2,"tick":532,"ts":99832968,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99833156,"seq":1253,"type":"PLAYER_EYE","slot":2,"tick":538,"ts":99833156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99833343,"seq":1269,"type":"PLAYER_EYE","slot":2,"tick":544,"ts":99833343,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99833562,"seq":1285,"type":"PLAYER_EYE","slot":2,"tick":550,"ts":99833562,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99833765,"seq":1308,"type":"PLAYER_EYE","slot":2,"tick":556,"ts":99833765,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99833953,"seq":1329,"type":"PLAYER_EYE","slot":2,"tick":562,"ts":99833953,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99834156,"seq":1345,"type":"PLAYER_EYE","slot":2,"tick":568,"ts":99834156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99834359,"seq":1363,"type":"PLAYER_EYE","slot":2,"tick":574,"ts":99834359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99834562,"seq":1379,"type":"PLAYER_EYE","slot":2,"tick":580,"ts":99834562,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99834750,"seq":1399,"type":"PLAYER_EYE","slot":2,"tick":586,"ts":99834750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99834968,"seq":1417,"type":"PLAYER_EYE","slot":2,"tick":592,"ts":99834968,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99835156,"seq":1434,"type":"PLAYER_INFO","slot":2,"tick":598,"ts":99835156,"text":"name=Ellis sid=0 bot=1"}
+{"t":99835156,"seq":1434,"type":"PLAYER_EYE","slot":2,"tick":598,"ts":99835156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99835156,"seq":1434,"type":"PLAYER_INFO","slot":3,"tick":598,"ts":99835156,"text":"name=Rochelle sid=0 bot=1"}
+{"t":99835156,"seq":1434,"type":"PLAYER_INFO","slot":4,"tick":598,"ts":99835156,"text":"name=Coach sid=0 bot=1"}
+{"t":99835359,"seq":1450,"type":"PLAYER_EYE","slot":2,"tick":604,"ts":99835359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99835546,"seq":1466,"type":"PLAYER_EYE","slot":2,"tick":610,"ts":99835546,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99835765,"seq":1482,"type":"PLAYER_EYE","slot":2,"tick":616,"ts":99835765,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99835968,"seq":1500,"type":"PLAYER_EYE","slot":2,"tick":622,"ts":99835968,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99836156,"seq":1516,"type":"PLAYER_EYE","slot":2,"tick":628,"ts":99836156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99836359,"seq":1530,"type":"PLAYER_EYE","slot":2,"tick":634,"ts":99836359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99836546,"seq":1561,"type":"PLAYER_INFO","slot":1,"tick":640,"ts":99836546,"text":"name=5tvpidX1nxin sid=76561199076664128 bot=0"}
+{"t":99836546,"seq":1561,"type":"PLAYER_EYE","slot":2,"tick":640,"ts":99836546,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99836765,"seq":1579,"type":"PLAYER_EYE","slot":2,"tick":646,"ts":99836765,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99836953,"seq":1595,"type":"PLAYER_EYE","slot":2,"tick":652,"ts":99836953,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99837156,"seq":1611,"type":"PLAYER_EYE","slot":2,"tick":658,"ts":99837156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99837359,"seq":1629,"type":"PLAYER_EYE","slot":2,"tick":664,"ts":99837359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99837546,"seq":1643,"type":"PLAYER_EYE","slot":2,"tick":670,"ts":99837546,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99837750,"seq":1659,"type":"PLAYER_EYE","slot":2,"tick":676,"ts":99837750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99837953,"seq":1675,"type":"PLAYER_EYE","slot":2,"tick":682,"ts":99837953,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99838156,"seq":1691,"type":"PLAYER_EYE","slot":2,"tick":688,"ts":99838156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99838343,"seq":1707,"type":"PLAYER_EYE","slot":2,"tick":694,"ts":99838343,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99838546,"seq":1726,"type":"PLAYER_EYE","slot":2,"tick":700,"ts":99838546,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99838765,"seq":1742,"type":"PLAYER_EYE","slot":2,"tick":706,"ts":99838765,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99838968,"seq":1758,"type":"PLAYER_EYE","slot":2,"tick":712,"ts":99838968,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99839156,"seq":1774,"type":"PLAYER_EYE","slot":2,"tick":718,"ts":99839156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99839359,"seq":1790,"type":"PLAYER_EYE","slot":2,"tick":724,"ts":99839359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99839562,"seq":1806,"type":"PLAYER_EYE","slot":2,"tick":730,"ts":99839562,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99839750,"seq":1822,"type":"PLAYER_EYE","slot":2,"tick":736,"ts":99839750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99839953,"seq":1838,"type":"PLAYER_EYE","slot":2,"tick":742,"ts":99839953,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99840156,"seq":1857,"type":"PLAYER_INFO","slot":2,"tick":748,"ts":99840156,"text":"name=Ellis sid=0 bot=1"}
+{"t":99840156,"seq":1857,"type":"PLAYER_EYE","slot":2,"tick":748,"ts":99840156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99840156,"seq":1857,"type":"PLAYER_INFO","slot":3,"tick":748,"ts":99840156,"text":"name=Rochelle sid=0 bot=1"}
+{"t":99840156,"seq":1857,"type":"PLAYER_INFO","slot":4,"tick":748,"ts":99840156,"text":"name=Coach sid=0 bot=1"}
+{"t":99840359,"seq":1873,"type":"PLAYER_EYE","slot":2,"tick":754,"ts":99840359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99840546,"seq":1889,"type":"PLAYER_EYE","slot":2,"tick":760,"ts":99840546,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99840765,"seq":1905,"type":"PLAYER_EYE","slot":2,"tick":766,"ts":99840765,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99840968,"seq":1921,"type":"PLAYER_EYE","slot":2,"tick":772,"ts":99840968,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99841156,"seq":1937,"type":"PLAYER_EYE","slot":2,"tick":778,"ts":99841156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99841375,"seq":1953,"type":"PLAYER_EYE","slot":2,"tick":784,"ts":99841375,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99841546,"seq":1970,"type":"PLAYER_INFO","slot":1,"tick":790,"ts":99841546,"text":"name=5tvpidX1nxin sid=76561199076664128 bot=0"}
+{"t":99841546,"seq":1970,"type":"PLAYER_EYE","slot":2,"tick":790,"ts":99841546,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99841765,"seq":1986,"type":"PLAYER_EYE","slot":2,"tick":796,"ts":99841765,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99841953,"seq":2002,"type":"PLAYER_EYE","slot":2,"tick":802,"ts":99841953,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99842171,"seq":2018,"type":"PLAYER_EYE","slot":2,"tick":808,"ts":99842171,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99842343,"seq":2034,"type":"PLAYER_EYE","slot":2,"tick":814,"ts":99842343,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99842546,"seq":2050,"type":"PLAYER_EYE","slot":2,"tick":820,"ts":99842546,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99842765,"seq":2066,"type":"PLAYER_EYE","slot":2,"tick":826,"ts":99842765,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99842953,"seq":2082,"type":"PLAYER_EYE","slot":2,"tick":832,"ts":99842953,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99843156,"seq":2109,"type":"PLAYER_EYE","slot":2,"tick":838,"ts":99843156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99843359,"seq":2125,"type":"PLAYER_EYE","slot":2,"tick":844,"ts":99843359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99843546,"seq":2141,"type":"PLAYER_EYE","slot":2,"tick":850,"ts":99843546,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99843765,"seq":2157,"type":"PLAYER_EYE","slot":2,"tick":856,"ts":99843765,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99843953,"seq":2173,"type":"PLAYER_EYE","slot":2,"tick":862,"ts":99843953,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99844156,"seq":2191,"type":"PLAYER_EYE","slot":2,"tick":868,"ts":99844156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99844359,"seq":2205,"type":"PLAYER_EYE","slot":2,"tick":874,"ts":99844359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99844562,"seq":2221,"type":"PLAYER_EYE","slot":2,"tick":880,"ts":99844562,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99844750,"seq":2237,"type":"PLAYER_EYE","slot":2,"tick":886,"ts":99844750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99844968,"seq":2253,"type":"PLAYER_EYE","slot":2,"tick":892,"ts":99844968,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99845156,"seq":2287,"type":"PLAYER_INFO","slot":2,"tick":898,"ts":99845156,"text":"name=Ellis sid=0 bot=1"}
+{"t":99845156,"seq":2287,"type":"PLAYER_EYE","slot":2,"tick":898,"ts":99845156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99845156,"seq":2287,"type":"PLAYER_INFO","slot":3,"tick":898,"ts":99845156,"text":"name=Rochelle sid=0 bot=1"}
+{"t":99845156,"seq":2287,"type":"PLAYER_INFO","slot":4,"tick":898,"ts":99845156,"text":"name=Coach sid=0 bot=1"}
+{"t":99845359,"seq":2303,"type":"PLAYER_EYE","slot":2,"tick":904,"ts":99845359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99845546,"seq":2331,"type":"PLAYER_EYE","slot":2,"tick":910,"ts":99845546,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99845750,"seq":2347,"type":"PLAYER_EYE","slot":2,"tick":916,"ts":99845750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99845984,"seq":2371,"type":"PLAYER_EYE","slot":2,"tick":922,"ts":99845984,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99846156,"seq":2385,"type":"PLAYER_EYE","slot":2,"tick":928,"ts":99846156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99846359,"seq":2403,"type":"PLAYER_EYE","slot":2,"tick":934,"ts":99846359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99846562,"seq":2418,"type":"PLAYER_INFO","slot":1,"tick":940,"ts":99846562,"text":"name=5tvpidX1nxin sid=76561199076664128 bot=0"}
+{"t":99846562,"seq":2418,"type":"PLAYER_EYE","slot":2,"tick":940,"ts":99846562,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99846750,"seq":2434,"type":"PLAYER_EYE","slot":2,"tick":946,"ts":99846750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99846968,"seq":2465,"type":"PLAYER_EYE","slot":2,"tick":952,"ts":99846968,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99847156,"seq":2481,"type":"PLAYER_EYE","slot":2,"tick":958,"ts":99847156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99847343,"seq":2497,"type":"PLAYER_EYE","slot":2,"tick":964,"ts":99847343,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99847562,"seq":2513,"type":"PLAYER_EYE","slot":2,"tick":970,"ts":99847562,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99847750,"seq":2529,"type":"PLAYER_EYE","slot":2,"tick":976,"ts":99847750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99847953,"seq":2545,"type":"PLAYER_EYE","slot":2,"tick":982,"ts":99847953,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99848156,"seq":2568,"type":"PLAYER_EYE","slot":2,"tick":988,"ts":99848156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99848359,"seq":2586,"type":"PLAYER_EYE","slot":2,"tick":994,"ts":99848359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99848578,"seq":2602,"type":"PLAYER_EYE","slot":2,"tick":1000,"ts":99848578,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99848750,"seq":2616,"type":"PLAYER_EYE","slot":2,"tick":1006,"ts":99848750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99848953,"seq":2632,"type":"PLAYER_EYE","slot":2,"tick":1012,"ts":99848953,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99849156,"seq":2648,"type":"PLAYER_EYE","slot":2,"tick":1018,"ts":99849156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99849359,"seq":2664,"type":"PLAYER_EYE","slot":2,"tick":1024,"ts":99849359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99849562,"seq":2680,"type":"PLAYER_EYE","slot":2,"tick":1030,"ts":99849562,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99849750,"seq":2696,"type":"PLAYER_EYE","slot":2,"tick":1036,"ts":99849750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99849953,"seq":2712,"type":"PLAYER_EYE","slot":2,"tick":1042,"ts":99849953,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99850156,"seq":2731,"type":"PLAYER_INFO","slot":2,"tick":1048,"ts":99850156,"text":"name=Ellis sid=0 bot=1"}
+{"t":99850156,"seq":2731,"type":"PLAYER_EYE","slot":2,"tick":1048,"ts":99850156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99850156,"seq":2731,"type":"PLAYER_INFO","slot":3,"tick":1048,"ts":99850156,"text":"name=Rochelle sid=0 bot=1"}
+{"t":99850156,"seq":2731,"type":"PLAYER_INFO","slot":4,"tick":1048,"ts":99850156,"text":"name=Coach sid=0 bot=1"}
+{"t":99850343,"seq":2747,"type":"PLAYER_EYE","slot":2,"tick":1054,"ts":99850343,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99850562,"seq":2763,"type":"PLAYER_EYE","slot":2,"tick":1060,"ts":99850562,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99850765,"seq":2779,"type":"PLAYER_EYE","slot":2,"tick":1066,"ts":99850765,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99850953,"seq":2795,"type":"PLAYER_EYE","slot":2,"tick":1072,"ts":99850953,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99851156,"seq":2811,"type":"PLAYER_EYE","slot":2,"tick":1078,"ts":99851156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99851359,"seq":2827,"type":"PLAYER_EYE","slot":2,"tick":1084,"ts":99851359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99851546,"seq":2843,"type":"PLAYER_EYE","slot":2,"tick":1090,"ts":99851546,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99851750,"seq":2860,"type":"PLAYER_INFO","slot":1,"tick":1096,"ts":99851750,"text":"name=5tvpidX1nxin sid=76561199076664128 bot=0"}
+{"t":99851750,"seq":2860,"type":"PLAYER_EYE","slot":2,"tick":1096,"ts":99851750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99851968,"seq":2876,"type":"PLAYER_EYE","slot":2,"tick":1102,"ts":99851968,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99852156,"seq":2892,"type":"PLAYER_EYE","slot":2,"tick":1108,"ts":99852156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99852359,"seq":2908,"type":"PLAYER_EYE","slot":2,"tick":1114,"ts":99852359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99852562,"seq":2924,"type":"PLAYER_EYE","slot":2,"tick":1120,"ts":99852562,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99852750,"seq":2940,"type":"PLAYER_EYE","slot":2,"tick":1126,"ts":99852750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99852953,"seq":2956,"type":"PLAYER_EYE","slot":2,"tick":1132,"ts":99852953,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99853156,"seq":2974,"type":"PLAYER_EYE","slot":2,"tick":1138,"ts":99853156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99853359,"seq":2988,"type":"PLAYER_EYE","slot":2,"tick":1144,"ts":99853359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99853546,"seq":3004,"type":"PLAYER_EYE","slot":2,"tick":1150,"ts":99853546,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99853750,"seq":3020,"type":"PLAYER_EYE","slot":2,"tick":1156,"ts":99853750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99853953,"seq":3036,"type":"PLAYER_EYE","slot":2,"tick":1162,"ts":99853953,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99854156,"seq":3052,"type":"PLAYER_EYE","slot":2,"tick":1168,"ts":99854156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99854359,"seq":3068,"type":"PLAYER_EYE","slot":2,"tick":1174,"ts":99854359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99854562,"seq":3084,"type":"PLAYER_EYE","slot":2,"tick":1180,"ts":99854562,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99854750,"seq":3100,"type":"PLAYER_EYE","slot":2,"tick":1186,"ts":99854750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99854968,"seq":3116,"type":"PLAYER_EYE","slot":2,"tick":1192,"ts":99854968,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99855156,"seq":3135,"type":"PLAYER_INFO","slot":2,"tick":1198,"ts":99855156,"text":"name=Ellis sid=0 bot=1"}
+{"t":99855156,"seq":3135,"type":"PLAYER_EYE","slot":2,"tick":1198,"ts":99855156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99855156,"seq":3135,"type":"PLAYER_INFO","slot":3,"tick":1198,"ts":99855156,"text":"name=Rochelle sid=0 bot=1"}
+{"t":99855156,"seq":3135,"type":"PLAYER_INFO","slot":4,"tick":1198,"ts":99855156,"text":"name=Coach sid=0 bot=1"}
+{"t":99855359,"seq":3151,"type":"PLAYER_EYE","slot":2,"tick":1204,"ts":99855359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99855562,"seq":3167,"type":"PLAYER_EYE","slot":2,"tick":1210,"ts":99855562,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99855765,"seq":3183,"type":"PLAYER_EYE","slot":2,"tick":1216,"ts":99855765,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99855953,"seq":3199,"type":"PLAYER_EYE","slot":2,"tick":1222,"ts":99855953,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99856156,"seq":3215,"type":"PLAYER_EYE","slot":2,"tick":1228,"ts":99856156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99856359,"seq":3231,"type":"PLAYER_EYE","slot":2,"tick":1234,"ts":99856359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99856562,"seq":3248,"type":"PLAYER_EYE","slot":2,"tick":1240,"ts":99856562,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99856765,"seq":3265,"type":"PLAYER_INFO","slot":1,"tick":1246,"ts":99856765,"text":"name=5tvpidX1nxin sid=76561199076664128 bot=0"}
+{"t":99856765,"seq":3265,"type":"PLAYER_EYE","slot":2,"tick":1246,"ts":99856765,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99856968,"seq":3282,"type":"PLAYER_EYE","slot":2,"tick":1252,"ts":99856968,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99857156,"seq":3298,"type":"PLAYER_EYE","slot":2,"tick":1258,"ts":99857156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99857359,"seq":3315,"type":"PLAYER_EYE","slot":2,"tick":1264,"ts":99857359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99857546,"seq":3332,"type":"PLAYER_EYE","slot":2,"tick":1270,"ts":99857546,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99857750,"seq":3349,"type":"PLAYER_EYE","slot":2,"tick":1276,"ts":99857750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99857968,"seq":3366,"type":"PLAYER_EYE","slot":2,"tick":1282,"ts":99857968,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99858171,"seq":3384,"type":"PLAYER_EYE","slot":2,"tick":1288,"ts":99858171,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99858359,"seq":3401,"type":"PLAYER_EYE","slot":2,"tick":1294,"ts":99858359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99858562,"seq":3419,"type":"PLAYER_EYE","slot":2,"tick":1300,"ts":99858562,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99858750,"seq":3436,"type":"PLAYER_EYE","slot":2,"tick":1306,"ts":99858750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99858968,"seq":3452,"type":"PLAYER_EYE","slot":2,"tick":1312,"ts":99858968,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99859156,"seq":3469,"type":"PLAYER_EYE","slot":2,"tick":1318,"ts":99859156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99859359,"seq":3487,"type":"PLAYER_EYE","slot":2,"tick":1324,"ts":99859359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99859546,"seq":3501,"type":"PLAYER_EYE","slot":2,"tick":1330,"ts":99859546,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99859765,"seq":3517,"type":"PLAYER_EYE","slot":2,"tick":1336,"ts":99859765,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99859953,"seq":3534,"type":"PLAYER_EYE","slot":2,"tick":1342,"ts":99859953,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99860156,"seq":3553,"type":"PLAYER_INFO","slot":2,"tick":1348,"ts":99860156,"text":"name=Ellis sid=0 bot=1"}
+{"t":99860156,"seq":3553,"type":"PLAYER_EYE","slot":2,"tick":1348,"ts":99860156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99860156,"seq":3553,"type":"PLAYER_INFO","slot":3,"tick":1348,"ts":99860156,"text":"name=Rochelle sid=0 bot=1"}
+{"t":99860156,"seq":3553,"type":"PLAYER_INFO","slot":4,"tick":1348,"ts":99860156,"text":"name=Coach sid=0 bot=1"}
+{"t":99860343,"seq":3570,"type":"PLAYER_EYE","slot":2,"tick":1354,"ts":99860343,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99860562,"seq":3587,"type":"PLAYER_EYE","slot":2,"tick":1360,"ts":99860562,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99860750,"seq":3605,"type":"PLAYER_EYE","slot":2,"tick":1366,"ts":99860750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99860968,"seq":3625,"type":"PLAYER_EYE","slot":2,"tick":1372,"ts":99860968,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99861156,"seq":3640,"type":"PLAYER_EYE","slot":2,"tick":1378,"ts":99861156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99861343,"seq":3656,"type":"PLAYER_EYE","slot":2,"tick":1384,"ts":99861343,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99861562,"seq":3672,"type":"PLAYER_EYE","slot":2,"tick":1390,"ts":99861562,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99861765,"seq":3692,"type":"PLAYER_INFO","slot":1,"tick":1396,"ts":99861765,"text":"name=5tvpidX1nxin sid=76561199076664128 bot=0"}
+{"t":99861765,"seq":3692,"type":"PLAYER_EYE","slot":2,"tick":1396,"ts":99861765,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99861953,"seq":3706,"type":"PLAYER_EYE","slot":2,"tick":1402,"ts":99861953,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99862156,"seq":3724,"type":"PLAYER_EYE","slot":2,"tick":1408,"ts":99862156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99862359,"seq":3742,"type":"PLAYER_EYE","slot":2,"tick":1414,"ts":99862359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99862562,"seq":3763,"type":"PLAYER_EYE","slot":2,"tick":1420,"ts":99862562,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99862750,"seq":3777,"type":"PLAYER_EYE","slot":2,"tick":1426,"ts":99862750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99862953,"seq":3793,"type":"PLAYER_EYE","slot":2,"tick":1432,"ts":99862953,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99863156,"seq":3809,"type":"PLAYER_EYE","slot":2,"tick":1438,"ts":99863156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99863359,"seq":3825,"type":"PLAYER_EYE","slot":2,"tick":1444,"ts":99863359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99863562,"seq":3841,"type":"PLAYER_EYE","slot":2,"tick":1450,"ts":99863562,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99863765,"seq":3857,"type":"PLAYER_EYE","slot":2,"tick":1456,"ts":99863765,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99863953,"seq":3873,"type":"PLAYER_EYE","slot":2,"tick":1462,"ts":99863953,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99864156,"seq":3889,"type":"PLAYER_EYE","slot":2,"tick":1468,"ts":99864156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99864359,"seq":3905,"type":"PLAYER_EYE","slot":2,"tick":1474,"ts":99864359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99864562,"seq":3921,"type":"PLAYER_EYE","slot":2,"tick":1480,"ts":99864562,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99864765,"seq":3937,"type":"PLAYER_EYE","slot":2,"tick":1486,"ts":99864765,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99864953,"seq":3953,"type":"PLAYER_EYE","slot":2,"tick":1492,"ts":99864953,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99865156,"seq":3974,"type":"PLAYER_INFO","slot":2,"tick":1498,"ts":99865156,"text":"name=Ellis sid=0 bot=1"}
+{"t":99865156,"seq":3974,"type":"PLAYER_EYE","slot":2,"tick":1498,"ts":99865156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99865156,"seq":3974,"type":"PLAYER_INFO","slot":3,"tick":1498,"ts":99865156,"text":"name=Rochelle sid=0 bot=1"}
+{"t":99865156,"seq":3974,"type":"PLAYER_INFO","slot":4,"tick":1498,"ts":99865156,"text":"name=Coach sid=0 bot=1"}
+{"t":99865375,"seq":3992,"type":"PLAYER_EYE","slot":2,"tick":1504,"ts":99865375,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99865562,"seq":4010,"type":"PLAYER_EYE","slot":2,"tick":1510,"ts":99865562,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99865750,"seq":4028,"type":"PLAYER_EYE","slot":2,"tick":1516,"ts":99865750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99865953,"seq":4044,"type":"PLAYER_EYE","slot":2,"tick":1522,"ts":99865953,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99866156,"seq":4060,"type":"PLAYER_EYE","slot":2,"tick":1528,"ts":99866156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99866359,"seq":4077,"type":"PLAYER_EYE","slot":2,"tick":1534,"ts":99866359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99866546,"seq":4093,"type":"PLAYER_EYE","slot":2,"tick":1540,"ts":99866546,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99866765,"seq":4110,"type":"PLAYER_INFO","slot":1,"tick":1546,"ts":99866765,"text":"name=5tvpidX1nxin sid=76561199076664128 bot=0"}
+{"t":99866765,"seq":4110,"type":"PLAYER_EYE","slot":2,"tick":1546,"ts":99866765,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99866953,"seq":4126,"type":"PLAYER_EYE","slot":2,"tick":1552,"ts":99866953,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99867156,"seq":4142,"type":"PLAYER_EYE","slot":2,"tick":1558,"ts":99867156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99867343,"seq":4159,"type":"PLAYER_EYE","slot":2,"tick":1564,"ts":99867343,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99867562,"seq":4177,"type":"PLAYER_EYE","slot":2,"tick":1570,"ts":99867562,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99867750,"seq":4193,"type":"PLAYER_EYE","slot":2,"tick":1576,"ts":99867750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99867953,"seq":4210,"type":"PLAYER_EYE","slot":2,"tick":1582,"ts":99867953,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99868156,"seq":4227,"type":"PLAYER_EYE","slot":2,"tick":1588,"ts":99868156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99868359,"seq":4243,"type":"PLAYER_EYE","slot":2,"tick":1594,"ts":99868359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99868562,"seq":4261,"type":"PLAYER_EYE","slot":2,"tick":1600,"ts":99868562,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99868750,"seq":4275,"type":"PLAYER_EYE","slot":2,"tick":1606,"ts":99868750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99868953,"seq":4291,"type":"PLAYER_EYE","slot":2,"tick":1612,"ts":99868953,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99869156,"seq":4307,"type":"PLAYER_EYE","slot":2,"tick":1618,"ts":99869156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99869359,"seq":4323,"type":"PLAYER_EYE","slot":2,"tick":1624,"ts":99869359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99869562,"seq":4341,"type":"PLAYER_EYE","slot":2,"tick":1630,"ts":99869562,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99869750,"seq":4355,"type":"PLAYER_EYE","slot":2,"tick":1636,"ts":99869750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99869968,"seq":4372,"type":"PLAYER_EYE","slot":2,"tick":1642,"ts":99869968,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99870156,"seq":4391,"type":"PLAYER_INFO","slot":2,"tick":1648,"ts":99870156,"text":"name=Ellis sid=0 bot=1"}
+{"t":99870156,"seq":4391,"type":"PLAYER_EYE","slot":2,"tick":1648,"ts":99870156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99870156,"seq":4391,"type":"PLAYER_INFO","slot":3,"tick":1648,"ts":99870156,"text":"name=Rochelle sid=0 bot=1"}
+{"t":99870156,"seq":4391,"type":"PLAYER_INFO","slot":4,"tick":1648,"ts":99870156,"text":"name=Coach sid=0 bot=1"}
+{"t":99870359,"seq":4407,"type":"PLAYER_EYE","slot":2,"tick":1654,"ts":99870359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99870546,"seq":4423,"type":"PLAYER_EYE","slot":2,"tick":1660,"ts":99870546,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99870750,"seq":4439,"type":"PLAYER_EYE","slot":2,"tick":1666,"ts":99870750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99870968,"seq":4455,"type":"PLAYER_EYE","slot":2,"tick":1672,"ts":99870968,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99871156,"seq":4471,"type":"PLAYER_EYE","slot":2,"tick":1678,"ts":99871156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99871359,"seq":4488,"type":"PLAYER_EYE","slot":2,"tick":1684,"ts":99871359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99871562,"seq":4504,"type":"PLAYER_EYE","slot":2,"tick":1690,"ts":99871562,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99871750,"seq":4520,"type":"PLAYER_EYE","slot":2,"tick":1696,"ts":99871750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99871953,"seq":4537,"type":"PLAYER_INFO","slot":1,"tick":1702,"ts":99871953,"text":"name=5tvpidX1nxin sid=76561199076664128 bot=0"}
+{"t":99871953,"seq":4537,"type":"PLAYER_EYE","slot":2,"tick":1702,"ts":99871953,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99872156,"seq":4553,"type":"PLAYER_EYE","slot":2,"tick":1708,"ts":99872156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99872359,"seq":4569,"type":"PLAYER_EYE","slot":2,"tick":1714,"ts":99872359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99872546,"seq":4585,"type":"PLAYER_EYE","slot":2,"tick":1720,"ts":99872546,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99872750,"seq":4601,"type":"PLAYER_EYE","slot":2,"tick":1726,"ts":99872750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99872968,"seq":4617,"type":"PLAYER_EYE","slot":2,"tick":1732,"ts":99872968,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99873156,"seq":4633,"type":"PLAYER_EYE","slot":2,"tick":1738,"ts":99873156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99873359,"seq":4649,"type":"PLAYER_EYE","slot":2,"tick":1744,"ts":99873359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99873546,"seq":4666,"type":"PLAYER_EYE","slot":2,"tick":1750,"ts":99873546,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99873750,"seq":4682,"type":"PLAYER_EYE","slot":2,"tick":1756,"ts":99873750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99873953,"seq":4698,"type":"PLAYER_EYE","slot":2,"tick":1762,"ts":99873953,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99874156,"seq":4714,"type":"PLAYER_EYE","slot":2,"tick":1768,"ts":99874156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99874359,"seq":4730,"type":"PLAYER_EYE","slot":2,"tick":1774,"ts":99874359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99874546,"seq":4746,"type":"PLAYER_EYE","slot":2,"tick":1780,"ts":99874546,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99874750,"seq":4762,"type":"PLAYER_EYE","slot":2,"tick":1786,"ts":99874750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99874968,"seq":4778,"type":"PLAYER_EYE","slot":2,"tick":1792,"ts":99874968,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99875156,"seq":4797,"type":"PLAYER_INFO","slot":2,"tick":1798,"ts":99875156,"text":"name=Ellis sid=0 bot=1"}
+{"t":99875156,"seq":4797,"type":"PLAYER_EYE","slot":2,"tick":1798,"ts":99875156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99875156,"seq":4797,"type":"PLAYER_INFO","slot":3,"tick":1798,"ts":99875156,"text":"name=Rochelle sid=0 bot=1"}
+{"t":99875156,"seq":4797,"type":"PLAYER_INFO","slot":4,"tick":1798,"ts":99875156,"text":"name=Coach sid=0 bot=1"}
+{"t":99875359,"seq":4813,"type":"PLAYER_EYE","slot":2,"tick":1804,"ts":99875359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99875562,"seq":4829,"type":"PLAYER_EYE","slot":2,"tick":1810,"ts":99875562,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99875750,"seq":4845,"type":"PLAYER_EYE","slot":2,"tick":1816,"ts":99875750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99875953,"seq":4861,"type":"PLAYER_EYE","slot":2,"tick":1822,"ts":99875953,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99876156,"seq":4877,"type":"PLAYER_EYE","slot":2,"tick":1828,"ts":99876156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99876359,"seq":4893,"type":"PLAYER_EYE","slot":2,"tick":1834,"ts":99876359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99876562,"seq":4909,"type":"PLAYER_EYE","slot":2,"tick":1840,"ts":99876562,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99876765,"seq":4925,"type":"PLAYER_EYE","slot":2,"tick":1846,"ts":99876765,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99876953,"seq":4942,"type":"PLAYER_INFO","slot":1,"tick":1852,"ts":99876953,"text":"name=5tvpidX1nxin sid=76561199076664128 bot=0"}
+{"t":99876953,"seq":4942,"type":"PLAYER_EYE","slot":2,"tick":1852,"ts":99876953,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99877156,"seq":4958,"type":"PLAYER_EYE","slot":2,"tick":1858,"ts":99877156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99877343,"seq":4974,"type":"PLAYER_EYE","slot":2,"tick":1864,"ts":99877343,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99877562,"seq":4990,"type":"PLAYER_EYE","slot":2,"tick":1870,"ts":99877562,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99877765,"seq":5008,"type":"PLAYER_EYE","slot":2,"tick":1876,"ts":99877765,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99877968,"seq":5024,"type":"PLAYER_EYE","slot":2,"tick":1882,"ts":99877968,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99878156,"seq":5041,"type":"PLAYER_EYE","slot":2,"tick":1888,"ts":99878156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99878359,"seq":5057,"type":"PLAYER_EYE","slot":2,"tick":1894,"ts":99878359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99878546,"seq":5073,"type":"PLAYER_EYE","slot":2,"tick":1900,"ts":99878546,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99878750,"seq":5089,"type":"PLAYER_EYE","slot":2,"tick":1906,"ts":99878750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99878968,"seq":5105,"type":"PLAYER_EYE","slot":2,"tick":1912,"ts":99878968,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99879156,"seq":5122,"type":"PLAYER_EYE","slot":2,"tick":1918,"ts":99879156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99879343,"seq":5138,"type":"PLAYER_EYE","slot":2,"tick":1924,"ts":99879343,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99879546,"seq":5156,"type":"PLAYER_EYE","slot":2,"tick":1930,"ts":99879546,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99879765,"seq":5172,"type":"PLAYER_EYE","slot":2,"tick":1936,"ts":99879765,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99879968,"seq":5189,"type":"PLAYER_EYE","slot":2,"tick":1942,"ts":99879968,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99880156,"seq":5210,"type":"PLAYER_INFO","slot":2,"tick":1948,"ts":99880156,"text":"name=Ellis sid=0 bot=1"}
+{"t":99880156,"seq":5210,"type":"PLAYER_EYE","slot":2,"tick":1948,"ts":99880156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99880156,"seq":5210,"type":"PLAYER_INFO","slot":3,"tick":1948,"ts":99880156,"text":"name=Rochelle sid=0 bot=1"}
+{"t":99880156,"seq":5210,"type":"PLAYER_INFO","slot":4,"tick":1948,"ts":99880156,"text":"name=Coach sid=0 bot=1"}
+{"t":99880375,"seq":5228,"type":"PLAYER_EYE","slot":2,"tick":1954,"ts":99880375,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99880562,"seq":5244,"type":"PLAYER_EYE","slot":2,"tick":1960,"ts":99880562,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99880750,"seq":5262,"type":"PLAYER_EYE","slot":2,"tick":1966,"ts":99880750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99880953,"seq":5280,"type":"PLAYER_EYE","slot":2,"tick":1972,"ts":99880953,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99881171,"seq":5296,"type":"PLAYER_EYE","slot":2,"tick":1978,"ts":99881171,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99881375,"seq":5314,"type":"PLAYER_EYE","slot":2,"tick":1984,"ts":99881375,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99881546,"seq":5332,"type":"PLAYER_EYE","slot":2,"tick":1990,"ts":99881546,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99881750,"seq":5349,"type":"PLAYER_EYE","slot":2,"tick":1996,"ts":99881750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99881968,"seq":5366,"type":"PLAYER_INFO","slot":1,"tick":2002,"ts":99881968,"text":"name=5tvpidX1nxin sid=76561199076664128 bot=0"}
+{"t":99881968,"seq":5366,"type":"PLAYER_EYE","slot":2,"tick":2002,"ts":99881968,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99882156,"seq":5385,"type":"PLAYER_EYE","slot":2,"tick":2008,"ts":99882156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99882359,"seq":5399,"type":"PLAYER_EYE","slot":2,"tick":2014,"ts":99882359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99882562,"seq":5415,"type":"PLAYER_EYE","slot":2,"tick":2020,"ts":99882562,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99882765,"seq":5431,"type":"PLAYER_EYE","slot":2,"tick":2026,"ts":99882765,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99882968,"seq":5447,"type":"PLAYER_EYE","slot":2,"tick":2032,"ts":99882968,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99883171,"seq":5464,"type":"PLAYER_EYE","slot":2,"tick":2038,"ts":99883171,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99883343,"seq":5480,"type":"PLAYER_EYE","slot":2,"tick":2044,"ts":99883343,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99883546,"seq":5496,"type":"PLAYER_EYE","slot":2,"tick":2050,"ts":99883546,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99883765,"seq":5512,"type":"PLAYER_EYE","slot":2,"tick":2056,"ts":99883765,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99883968,"seq":5528,"type":"PLAYER_EYE","slot":2,"tick":2062,"ts":99883968,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99884156,"seq":5544,"type":"PLAYER_EYE","slot":2,"tick":2068,"ts":99884156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99884359,"seq":5560,"type":"PLAYER_EYE","slot":2,"tick":2074,"ts":99884359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99884546,"seq":5576,"type":"PLAYER_EYE","slot":2,"tick":2080,"ts":99884546,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99884765,"seq":5592,"type":"PLAYER_EYE","slot":2,"tick":2086,"ts":99884765,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99884968,"seq":5608,"type":"PLAYER_EYE","slot":2,"tick":2092,"ts":99884968,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99885156,"seq":5627,"type":"PLAYER_INFO","slot":2,"tick":2098,"ts":99885156,"text":"name=Ellis sid=0 bot=1"}
+{"t":99885156,"seq":5627,"type":"PLAYER_EYE","slot":2,"tick":2098,"ts":99885156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99885156,"seq":5627,"type":"PLAYER_INFO","slot":3,"tick":2098,"ts":99885156,"text":"name=Rochelle sid=0 bot=1"}
+{"t":99885156,"seq":5627,"type":"PLAYER_INFO","slot":4,"tick":2098,"ts":99885156,"text":"name=Coach sid=0 bot=1"}
+{"t":99885343,"seq":5643,"type":"PLAYER_EYE","slot":2,"tick":2104,"ts":99885343,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99885562,"seq":5659,"type":"PLAYER_EYE","slot":2,"tick":2110,"ts":99885562,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99885750,"seq":5675,"type":"PLAYER_EYE","slot":2,"tick":2116,"ts":99885750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99885953,"seq":5694,"type":"PLAYER_EYE","slot":2,"tick":2122,"ts":99885953,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99886156,"seq":5710,"type":"PLAYER_EYE","slot":2,"tick":2128,"ts":99886156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99886359,"seq":5727,"type":"PLAYER_EYE","slot":2,"tick":2134,"ts":99886359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99886562,"seq":5744,"type":"PLAYER_EYE","slot":2,"tick":2140,"ts":99886562,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99886765,"seq":5760,"type":"PLAYER_EYE","slot":2,"tick":2146,"ts":99886765,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99886968,"seq":5777,"type":"PLAYER_INFO","slot":1,"tick":2152,"ts":99886968,"text":"name=5tvpidX1nxin sid=76561199076664128 bot=0"}
+{"t":99886968,"seq":5777,"type":"PLAYER_EYE","slot":2,"tick":2152,"ts":99886968,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99887156,"seq":5793,"type":"PLAYER_EYE","slot":2,"tick":2158,"ts":99887156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99887375,"seq":5809,"type":"PLAYER_EYE","slot":2,"tick":2164,"ts":99887375,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99887546,"seq":5825,"type":"PLAYER_EYE","slot":2,"tick":2170,"ts":99887546,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99887750,"seq":5841,"type":"PLAYER_EYE","slot":2,"tick":2176,"ts":99887750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99887953,"seq":5857,"type":"PLAYER_EYE","slot":2,"tick":2182,"ts":99887953,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99888156,"seq":5873,"type":"PLAYER_EYE","slot":2,"tick":2188,"ts":99888156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99888359,"seq":5889,"type":"PLAYER_EYE","slot":2,"tick":2194,"ts":99888359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99888562,"seq":5905,"type":"PLAYER_EYE","slot":2,"tick":2200,"ts":99888562,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99888765,"seq":5921,"type":"PLAYER_EYE","slot":2,"tick":2206,"ts":99888765,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99888968,"seq":5939,"type":"PLAYER_EYE","slot":2,"tick":2212,"ts":99888968,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99889171,"seq":5953,"type":"PLAYER_EYE","slot":2,"tick":2218,"ts":99889171,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99889375,"seq":5969,"type":"PLAYER_EYE","slot":2,"tick":2224,"ts":99889375,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99889562,"seq":5987,"type":"PLAYER_EYE","slot":2,"tick":2230,"ts":99889562,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99889765,"seq":6001,"type":"PLAYER_EYE","slot":2,"tick":2236,"ts":99889765,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99889953,"seq":6017,"type":"PLAYER_EYE","slot":2,"tick":2242,"ts":99889953,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99890156,"seq":6036,"type":"PLAYER_INFO","slot":2,"tick":2248,"ts":99890156,"text":"name=Ellis sid=0 bot=1"}
+{"t":99890156,"seq":6036,"type":"PLAYER_EYE","slot":2,"tick":2248,"ts":99890156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99890156,"seq":6036,"type":"PLAYER_INFO","slot":3,"tick":2248,"ts":99890156,"text":"name=Rochelle sid=0 bot=1"}
+{"t":99890156,"seq":6036,"type":"PLAYER_INFO","slot":4,"tick":2248,"ts":99890156,"text":"name=Coach sid=0 bot=1"}
+{"t":99890359,"seq":6052,"type":"PLAYER_EYE","slot":2,"tick":2254,"ts":99890359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99890546,"seq":6068,"type":"PLAYER_EYE","slot":2,"tick":2260,"ts":99890546,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99890765,"seq":6084,"type":"PLAYER_EYE","slot":2,"tick":2266,"ts":99890765,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99890953,"seq":6100,"type":"PLAYER_EYE","slot":2,"tick":2272,"ts":99890953,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99891156,"seq":6116,"type":"PLAYER_EYE","slot":2,"tick":2278,"ts":99891156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99891359,"seq":6132,"type":"PLAYER_EYE","slot":2,"tick":2284,"ts":99891359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99891546,"seq":6148,"type":"PLAYER_EYE","slot":2,"tick":2290,"ts":99891546,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99891750,"seq":6166,"type":"PLAYER_EYE","slot":2,"tick":2296,"ts":99891750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99891953,"seq":6184,"type":"PLAYER_EYE","slot":2,"tick":2302,"ts":99891953,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99892156,"seq":6201,"type":"PLAYER_INFO","slot":1,"tick":2308,"ts":99892156,"text":"name=5tvpidX1nxin sid=76561199076664128 bot=0"}
+{"t":99892156,"seq":6201,"type":"PLAYER_EYE","slot":2,"tick":2308,"ts":99892156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99892359,"seq":6218,"type":"PLAYER_EYE","slot":2,"tick":2314,"ts":99892359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99892562,"seq":6234,"type":"PLAYER_EYE","slot":2,"tick":2320,"ts":99892562,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99892765,"seq":6250,"type":"PLAYER_EYE","slot":2,"tick":2326,"ts":99892765,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99892968,"seq":6267,"type":"PLAYER_EYE","slot":2,"tick":2332,"ts":99892968,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99893156,"seq":6283,"type":"PLAYER_EYE","slot":2,"tick":2338,"ts":99893156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99893359,"seq":6299,"type":"PLAYER_EYE","slot":2,"tick":2344,"ts":99893359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99893562,"seq":6315,"type":"PLAYER_EYE","slot":2,"tick":2350,"ts":99893562,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99893765,"seq":6331,"type":"PLAYER_EYE","slot":2,"tick":2356,"ts":99893765,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99893968,"seq":6349,"type":"PLAYER_EYE","slot":2,"tick":2362,"ts":99893968,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99894156,"seq":6363,"type":"PLAYER_EYE","slot":2,"tick":2368,"ts":99894156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99894359,"seq":6381,"type":"PLAYER_EYE","slot":2,"tick":2374,"ts":99894359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99894562,"seq":6397,"type":"PLAYER_EYE","slot":2,"tick":2380,"ts":99894562,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99894750,"seq":6413,"type":"PLAYER_EYE","slot":2,"tick":2386,"ts":99894750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99894968,"seq":6432,"type":"PLAYER_EYE","slot":2,"tick":2392,"ts":99894968,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99895156,"seq":6450,"type":"PLAYER_INFO","slot":2,"tick":2398,"ts":99895156,"text":"name=Ellis sid=0 bot=1"}
+{"t":99895156,"seq":6450,"type":"PLAYER_EYE","slot":2,"tick":2398,"ts":99895156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99895156,"seq":6450,"type":"PLAYER_INFO","slot":3,"tick":2398,"ts":99895156,"text":"name=Rochelle sid=0 bot=1"}
+{"t":99895156,"seq":6450,"type":"PLAYER_INFO","slot":4,"tick":2398,"ts":99895156,"text":"name=Coach sid=0 bot=1"}
+{"t":99895343,"seq":6467,"type":"PLAYER_EYE","slot":2,"tick":2404,"ts":99895343,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99895546,"seq":6483,"type":"PLAYER_EYE","slot":2,"tick":2410,"ts":99895546,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99895765,"seq":6499,"type":"PLAYER_EYE","slot":2,"tick":2416,"ts":99895765,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99895968,"seq":6519,"type":"PLAYER_EYE","slot":2,"tick":2422,"ts":99895968,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99896171,"seq":6534,"type":"PLAYER_EYE","slot":2,"tick":2428,"ts":99896171,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99896359,"seq":6550,"type":"PLAYER_EYE","slot":2,"tick":2434,"ts":99896359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99896546,"seq":6567,"type":"PLAYER_EYE","slot":2,"tick":2440,"ts":99896546,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99896765,"seq":6583,"type":"PLAYER_EYE","slot":2,"tick":2446,"ts":99896765,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99896968,"seq":6601,"type":"PLAYER_EYE","slot":2,"tick":2452,"ts":99896968,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99897156,"seq":6616,"type":"PLAYER_INFO","slot":1,"tick":2458,"ts":99897156,"text":"name=5tvpidX1nxin sid=76561199076664128 bot=0"}
+{"t":99897156,"seq":6616,"type":"PLAYER_EYE","slot":2,"tick":2458,"ts":99897156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99897375,"seq":6634,"type":"PLAYER_EYE","slot":2,"tick":2464,"ts":99897375,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99897546,"seq":6648,"type":"PLAYER_EYE","slot":2,"tick":2470,"ts":99897546,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99897750,"seq":6664,"type":"PLAYER_EYE","slot":2,"tick":2476,"ts":99897750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99897968,"seq":6680,"type":"PLAYER_EYE","slot":2,"tick":2482,"ts":99897968,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99898156,"seq":6696,"type":"PLAYER_EYE","slot":2,"tick":2488,"ts":99898156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99898359,"seq":6712,"type":"PLAYER_EYE","slot":2,"tick":2494,"ts":99898359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99898562,"seq":6728,"type":"PLAYER_EYE","slot":2,"tick":2500,"ts":99898562,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99898765,"seq":6746,"type":"PLAYER_EYE","slot":2,"tick":2506,"ts":99898765,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99898953,"seq":6760,"type":"PLAYER_EYE","slot":2,"tick":2512,"ts":99898953,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99899156,"seq":6776,"type":"PLAYER_EYE","slot":2,"tick":2518,"ts":99899156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99899359,"seq":6794,"type":"PLAYER_EYE","slot":2,"tick":2524,"ts":99899359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99899562,"seq":6809,"type":"PLAYER_EYE","slot":2,"tick":2530,"ts":99899562,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99899765,"seq":6825,"type":"PLAYER_EYE","slot":2,"tick":2536,"ts":99899765,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99899968,"seq":6841,"type":"PLAYER_EYE","slot":2,"tick":2542,"ts":99899968,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99900156,"seq":6860,"type":"PLAYER_INFO","slot":2,"tick":2548,"ts":99900156,"text":"name=Ellis sid=0 bot=1"}
+{"t":99900156,"seq":6860,"type":"PLAYER_EYE","slot":2,"tick":2548,"ts":99900156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99900156,"seq":6860,"type":"PLAYER_INFO","slot":3,"tick":2548,"ts":99900156,"text":"name=Rochelle sid=0 bot=1"}
+{"t":99900156,"seq":6860,"type":"PLAYER_INFO","slot":4,"tick":2548,"ts":99900156,"text":"name=Coach sid=0 bot=1"}
+{"t":99900359,"seq":6877,"type":"PLAYER_EYE","slot":2,"tick":2554,"ts":99900359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99900562,"seq":6893,"type":"PLAYER_EYE","slot":2,"tick":2560,"ts":99900562,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99900765,"seq":6909,"type":"PLAYER_EYE","slot":2,"tick":2566,"ts":99900765,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99900953,"seq":6925,"type":"PLAYER_EYE","slot":2,"tick":2572,"ts":99900953,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99901156,"seq":6941,"type":"PLAYER_EYE","slot":2,"tick":2578,"ts":99901156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99901359,"seq":6957,"type":"PLAYER_EYE","slot":2,"tick":2584,"ts":99901359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99901562,"seq":6973,"type":"PLAYER_EYE","slot":2,"tick":2590,"ts":99901562,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99901750,"seq":6989,"type":"PLAYER_EYE","slot":2,"tick":2596,"ts":99901750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99901953,"seq":7005,"type":"PLAYER_EYE","slot":2,"tick":2602,"ts":99901953,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99902156,"seq":7022,"type":"PLAYER_INFO","slot":1,"tick":2608,"ts":99902156,"text":"name=5tvpidX1nxin sid=76561199076664128 bot=0"}
+{"t":99902156,"seq":7022,"type":"PLAYER_EYE","slot":2,"tick":2608,"ts":99902156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99902359,"seq":7038,"type":"PLAYER_EYE","slot":2,"tick":2614,"ts":99902359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99902546,"seq":7054,"type":"PLAYER_EYE","slot":2,"tick":2620,"ts":99902546,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99902765,"seq":7070,"type":"PLAYER_EYE","slot":2,"tick":2626,"ts":99902765,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99902968,"seq":7086,"type":"PLAYER_EYE","slot":2,"tick":2632,"ts":99902968,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99903156,"seq":7102,"type":"PLAYER_EYE","slot":2,"tick":2638,"ts":99903156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99903359,"seq":7118,"type":"PLAYER_EYE","slot":2,"tick":2644,"ts":99903359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99903562,"seq":7137,"type":"PLAYER_EYE","slot":2,"tick":2650,"ts":99903562,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99903750,"seq":7153,"type":"PLAYER_EYE","slot":2,"tick":2656,"ts":99903750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99903953,"seq":7169,"type":"PLAYER_EYE","slot":2,"tick":2662,"ts":99903953,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99904156,"seq":7185,"type":"PLAYER_EYE","slot":2,"tick":2668,"ts":99904156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99904359,"seq":7203,"type":"PLAYER_EYE","slot":2,"tick":2674,"ts":99904359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99904562,"seq":7221,"type":"PLAYER_EYE","slot":2,"tick":2680,"ts":99904562,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99904765,"seq":7236,"type":"PLAYER_EYE","slot":2,"tick":2686,"ts":99904765,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99904968,"seq":7252,"type":"PLAYER_EYE","slot":2,"tick":2692,"ts":99904968,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99905171,"seq":7271,"type":"PLAYER_INFO","slot":2,"tick":2698,"ts":99905171,"text":"name=Ellis sid=0 bot=1"}
+{"t":99905171,"seq":7271,"type":"PLAYER_EYE","slot":2,"tick":2698,"ts":99905171,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99905171,"seq":7271,"type":"PLAYER_INFO","slot":3,"tick":2698,"ts":99905171,"text":"name=Rochelle sid=0 bot=1"}
+{"t":99905171,"seq":7271,"type":"PLAYER_INFO","slot":4,"tick":2698,"ts":99905171,"text":"name=Coach sid=0 bot=1"}
+{"t":99905343,"seq":7288,"type":"PLAYER_EYE","slot":2,"tick":2704,"ts":99905343,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99905562,"seq":7306,"type":"PLAYER_EYE","slot":2,"tick":2710,"ts":99905562,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99905750,"seq":7323,"type":"PLAYER_EYE","slot":2,"tick":2716,"ts":99905750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99905953,"seq":7341,"type":"PLAYER_EYE","slot":2,"tick":2722,"ts":99905953,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99906156,"seq":7357,"type":"PLAYER_EYE","slot":2,"tick":2728,"ts":99906156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99906359,"seq":7373,"type":"PLAYER_EYE","slot":2,"tick":2734,"ts":99906359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99906562,"seq":7391,"type":"PLAYER_EYE","slot":2,"tick":2740,"ts":99906562,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99906765,"seq":7408,"type":"PLAYER_EYE","slot":2,"tick":2746,"ts":99906765,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99906968,"seq":7426,"type":"PLAYER_EYE","slot":2,"tick":2752,"ts":99906968,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99907156,"seq":7443,"type":"PLAYER_INFO","slot":1,"tick":2758,"ts":99907156,"text":"name=5tvpidX1nxin sid=76561199076664128 bot=0"}
+{"t":99907156,"seq":7443,"type":"PLAYER_EYE","slot":2,"tick":2758,"ts":99907156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99907359,"seq":7460,"type":"PLAYER_EYE","slot":2,"tick":2764,"ts":99907359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99907546,"seq":7477,"type":"PLAYER_EYE","slot":2,"tick":2770,"ts":99907546,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99907750,"seq":7493,"type":"PLAYER_EYE","slot":2,"tick":2776,"ts":99907750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99907968,"seq":7511,"type":"PLAYER_EYE","slot":2,"tick":2782,"ts":99907968,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99908156,"seq":7525,"type":"PLAYER_EYE","slot":2,"tick":2788,"ts":99908156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99908359,"seq":7541,"type":"PLAYER_EYE","slot":2,"tick":2794,"ts":99908359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99908546,"seq":7557,"type":"PLAYER_EYE","slot":2,"tick":2800,"ts":99908546,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99908765,"seq":7573,"type":"PLAYER_EYE","slot":2,"tick":2806,"ts":99908765,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99908953,"seq":7589,"type":"PLAYER_EYE","slot":2,"tick":2812,"ts":99908953,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99909156,"seq":7605,"type":"PLAYER_EYE","slot":2,"tick":2818,"ts":99909156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99909359,"seq":7621,"type":"PLAYER_EYE","slot":2,"tick":2824,"ts":99909359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99909562,"seq":7639,"type":"PLAYER_EYE","slot":2,"tick":2830,"ts":99909562,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99909750,"seq":7653,"type":"PLAYER_EYE","slot":2,"tick":2836,"ts":99909750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99909953,"seq":7669,"type":"PLAYER_EYE","slot":2,"tick":2842,"ts":99909953,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99910156,"seq":7685,"type":"PLAYER_EYE","slot":2,"tick":2848,"ts":99910156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99910343,"seq":7704,"type":"PLAYER_INFO","slot":2,"tick":2854,"ts":99910343,"text":"name=Ellis sid=0 bot=1"}
+{"t":99910343,"seq":7704,"type":"PLAYER_EYE","slot":2,"tick":2854,"ts":99910343,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99910343,"seq":7704,"type":"PLAYER_INFO","slot":3,"tick":2854,"ts":99910343,"text":"name=Rochelle sid=0 bot=1"}
+{"t":99910343,"seq":7704,"type":"PLAYER_INFO","slot":4,"tick":2854,"ts":99910343,"text":"name=Coach sid=0 bot=1"}
+{"t":99910562,"seq":7720,"type":"PLAYER_EYE","slot":2,"tick":2860,"ts":99910562,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99910750,"seq":7736,"type":"PLAYER_EYE","slot":2,"tick":2866,"ts":99910750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99910968,"seq":7752,"type":"PLAYER_EYE","slot":2,"tick":2872,"ts":99910968,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99911156,"seq":7768,"type":"PLAYER_EYE","slot":2,"tick":2878,"ts":99911156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99911359,"seq":7784,"type":"PLAYER_EYE","slot":2,"tick":2884,"ts":99911359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99911546,"seq":7800,"type":"PLAYER_EYE","slot":2,"tick":2890,"ts":99911546,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99911750,"seq":7816,"type":"PLAYER_EYE","slot":2,"tick":2896,"ts":99911750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99911953,"seq":7832,"type":"PLAYER_EYE","slot":2,"tick":2902,"ts":99911953,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99912156,"seq":7849,"type":"PLAYER_INFO","slot":1,"tick":2908,"ts":99912156,"text":"name=5tvpidX1nxin sid=76561199076664128 bot=0"}
+{"t":99912156,"seq":7849,"type":"PLAYER_EYE","slot":2,"tick":2908,"ts":99912156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99912359,"seq":7865,"type":"PLAYER_EYE","slot":2,"tick":2914,"ts":99912359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99912578,"seq":7883,"type":"PLAYER_EYE","slot":2,"tick":2920,"ts":99912578,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99912750,"seq":7897,"type":"PLAYER_EYE","slot":2,"tick":2926,"ts":99912750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99912953,"seq":7913,"type":"PLAYER_EYE","slot":2,"tick":2932,"ts":99912953,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99913156,"seq":7929,"type":"PLAYER_EYE","slot":2,"tick":2938,"ts":99913156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99913359,"seq":7945,"type":"PLAYER_EYE","slot":2,"tick":2944,"ts":99913359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99913562,"seq":7965,"type":"PLAYER_EYE","slot":2,"tick":2950,"ts":99913562,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99913765,"seq":7981,"type":"PLAYER_EYE","slot":2,"tick":2956,"ts":99913765,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99913984,"seq":7999,"type":"PLAYER_EYE","slot":2,"tick":2962,"ts":99913984,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99914171,"seq":8013,"type":"PLAYER_EYE","slot":2,"tick":2968,"ts":99914171,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99914359,"seq":8029,"type":"PLAYER_EYE","slot":2,"tick":2974,"ts":99914359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99914562,"seq":8045,"type":"PLAYER_EYE","slot":2,"tick":2980,"ts":99914562,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99914750,"seq":8061,"type":"PLAYER_EYE","slot":2,"tick":2986,"ts":99914750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99914968,"seq":8079,"type":"PLAYER_EYE","slot":2,"tick":2992,"ts":99914968,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99915156,"seq":8096,"type":"PLAYER_EYE","slot":2,"tick":2998,"ts":99915156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99915359,"seq":8115,"type":"PLAYER_INFO","slot":2,"tick":3004,"ts":99915359,"text":"name=Ellis sid=0 bot=1"}
+{"t":99915359,"seq":8115,"type":"PLAYER_EYE","slot":2,"tick":3004,"ts":99915359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99915359,"seq":8115,"type":"PLAYER_INFO","slot":3,"tick":3004,"ts":99915359,"text":"name=Rochelle sid=0 bot=1"}
+{"t":99915359,"seq":8115,"type":"PLAYER_INFO","slot":4,"tick":3004,"ts":99915359,"text":"name=Coach sid=0 bot=1"}
+{"t":99915562,"seq":8131,"type":"PLAYER_EYE","slot":2,"tick":3010,"ts":99915562,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99915765,"seq":8149,"type":"PLAYER_EYE","slot":2,"tick":3016,"ts":99915765,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99915953,"seq":8165,"type":"PLAYER_EYE","slot":2,"tick":3022,"ts":99915953,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99916171,"seq":8185,"type":"PLAYER_EYE","slot":2,"tick":3028,"ts":99916171,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99916343,"seq":8199,"type":"PLAYER_EYE","slot":2,"tick":3034,"ts":99916343,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99916562,"seq":8216,"type":"PLAYER_EYE","slot":2,"tick":3040,"ts":99916562,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99916750,"seq":8232,"type":"PLAYER_EYE","slot":2,"tick":3046,"ts":99916750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99916968,"seq":8252,"type":"PLAYER_EYE","slot":2,"tick":3052,"ts":99916968,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99917156,"seq":8267,"type":"PLAYER_INFO","slot":1,"tick":3058,"ts":99917156,"text":"name=5tvpidX1nxin sid=76561199076664128 bot=0"}
+{"t":99917156,"seq":8267,"type":"PLAYER_EYE","slot":2,"tick":3058,"ts":99917156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99917343,"seq":8283,"type":"PLAYER_EYE","slot":2,"tick":3064,"ts":99917343,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99917562,"seq":8299,"type":"PLAYER_EYE","slot":2,"tick":3070,"ts":99917562,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99917750,"seq":8315,"type":"PLAYER_EYE","slot":2,"tick":3076,"ts":99917750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99917953,"seq":8331,"type":"PLAYER_EYE","slot":2,"tick":3082,"ts":99917953,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99918156,"seq":8347,"type":"PLAYER_EYE","slot":2,"tick":3088,"ts":99918156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99918343,"seq":8363,"type":"PLAYER_EYE","slot":2,"tick":3094,"ts":99918343,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99918546,"seq":8380,"type":"PLAYER_EYE","slot":2,"tick":3100,"ts":99918546,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99918750,"seq":8396,"type":"PLAYER_EYE","slot":2,"tick":3106,"ts":99918750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99918968,"seq":8412,"type":"PLAYER_EYE","slot":2,"tick":3112,"ts":99918968,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99919156,"seq":8428,"type":"PLAYER_EYE","slot":2,"tick":3118,"ts":99919156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99919343,"seq":8445,"type":"PLAYER_EYE","slot":2,"tick":3124,"ts":99919343,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99919562,"seq":8461,"type":"PLAYER_EYE","slot":2,"tick":3130,"ts":99919562,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99919750,"seq":8477,"type":"PLAYER_EYE","slot":2,"tick":3136,"ts":99919750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99919953,"seq":8493,"type":"PLAYER_EYE","slot":2,"tick":3142,"ts":99919953,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99920156,"seq":8509,"type":"PLAYER_EYE","slot":2,"tick":3148,"ts":99920156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99920343,"seq":8525,"type":"PLAYER_EYE","slot":2,"tick":3154,"ts":99920343,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99920546,"seq":8544,"type":"PLAYER_INFO","slot":2,"tick":3160,"ts":99920546,"text":"name=Ellis sid=0 bot=1"}
+{"t":99920546,"seq":8544,"type":"PLAYER_EYE","slot":2,"tick":3160,"ts":99920546,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99920546,"seq":8544,"type":"PLAYER_INFO","slot":3,"tick":3160,"ts":99920546,"text":"name=Rochelle sid=0 bot=1"}
+{"t":99920546,"seq":8544,"type":"PLAYER_INFO","slot":4,"tick":3160,"ts":99920546,"text":"name=Coach sid=0 bot=1"}
+{"t":99920750,"seq":8560,"type":"PLAYER_EYE","slot":2,"tick":3166,"ts":99920750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99920953,"seq":8576,"type":"PLAYER_EYE","slot":2,"tick":3172,"ts":99920953,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99921156,"seq":8592,"type":"PLAYER_EYE","slot":2,"tick":3178,"ts":99921156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99921359,"seq":8608,"type":"PLAYER_EYE","slot":2,"tick":3184,"ts":99921359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99921546,"seq":8624,"type":"PLAYER_EYE","slot":2,"tick":3190,"ts":99921546,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99921750,"seq":8641,"type":"PLAYER_EYE","slot":2,"tick":3196,"ts":99921750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99921968,"seq":8657,"type":"PLAYER_EYE","slot":2,"tick":3202,"ts":99921968,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99922156,"seq":8674,"type":"PLAYER_INFO","slot":1,"tick":3208,"ts":99922156,"text":"name=5tvpidX1nxin sid=76561199076664128 bot=0"}
+{"t":99922156,"seq":8674,"type":"PLAYER_EYE","slot":2,"tick":3208,"ts":99922156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99922343,"seq":8690,"type":"PLAYER_EYE","slot":2,"tick":3214,"ts":99922343,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99922562,"seq":8706,"type":"PLAYER_EYE","slot":2,"tick":3220,"ts":99922562,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99922750,"seq":8722,"type":"PLAYER_EYE","slot":2,"tick":3226,"ts":99922750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99922953,"seq":8739,"type":"PLAYER_EYE","slot":2,"tick":3232,"ts":99922953,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99923171,"seq":8755,"type":"PLAYER_EYE","slot":2,"tick":3238,"ts":99923171,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99923359,"seq":8771,"type":"PLAYER_EYE","slot":2,"tick":3244,"ts":99923359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99923546,"seq":8787,"type":"PLAYER_EYE","slot":2,"tick":3250,"ts":99923546,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99923750,"seq":8803,"type":"PLAYER_EYE","slot":2,"tick":3256,"ts":99923750,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99923968,"seq":8819,"type":"PLAYER_EYE","slot":2,"tick":3262,"ts":99923968,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99924156,"seq":8835,"type":"PLAYER_EYE","slot":2,"tick":3268,"ts":99924156,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}
+{"t":99924359,"seq":8851,"type":"PLAYER_EYE","slot":2,"tick":3274,"ts":99924359,"text":"eye=2064.0,-448.0,-2.0 va=359.9,167.8,0.0 bot=1 dead=0"}

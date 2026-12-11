@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>L4AC 控制台 — 启动失败</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0b1220;
+        --fg: #e6f1ff;
+        --muted: #8aa0bd;
+        --danger: #f87171;
+      }
+      * { box-sizing: border-box; }
+      html, body {
+        height: 100%;
+        margin: 0;
+        background:
+          radial-gradient(1200px 600px at 50% -10%, #3a1520 0%, transparent 60%),
+          var(--bg);
+        color: var(--fg);
+        font-family: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif;
+      }
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-user-select: none;
+        user-select: none;
+      }
+      main { max-width: 560px; padding: 32px; }
+      .badge {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        background: rgba(248, 113, 113, 0.12);
+        border: 2px solid var(--danger);
+        color: var(--danger);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+        font-weight: 700;
+        margin-bottom: 22px;
+      }
+      h1 { font-size: 20px; font-weight: 600; margin: 0 0 12px; }
+      p { color: var(--muted); font-size: 14px; line-height: 1.7; margin: 0 0 10px; }
+      code {
+        background: #16233a;
+        border: 1px solid #22314d;
+        border-radius: 6px;
+        padding: 1px 6px;
+        color: #cfe7ff;
+        font-family: "Cascadia Mono", Consolas, monospace;
+        font-size: 13px;
+      }
+      ul { margin: 14px 0 0; padding-left: 20px; color: var(--muted); font-size: 14px; line-height: 1.9; }
+      .foot { margin-top: 24px; color: #5b7190; font-size: 12px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="badge">!</div>
+      <h1>检测器未能启动</h1>
+      <p>窗口无法连接到本机的 L4AC 检测器（控制台内置，<code>127.0.0.1</code> 端口）。</p>
+      <ul>
+        <li>从系统托盘菜单选择「重新连接检测器」重试；</li>
+        <li>查看 <code>l4ac-console.log</code>，里面有检测器的启动输出；</li>
+        <li>确认 8090 端口没有被其它程序占用。</li>
+      </ul>
+      <p class="foot">关闭窗口只会最小化到托盘，检测器不会因此停止。</p>
+    </main>
+  </body>
+</html>

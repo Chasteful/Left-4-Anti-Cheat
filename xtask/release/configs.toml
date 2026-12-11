@@ -1,0 +1,48 @@
+# L4AC detection process configuration.
+# This file ships next to the exe: the detector, the WebUI and this config all
+# live in /. Edit and restart the process to apply. The WebUI's Config
+# panel changes the same values live (without writing them back here).
+
+[punish]
+# Total violation level at which a player is silently removed.
+kick_vl = 60
+
+# What the kicked player sees. Never the reason, never in chat.
+notice = "L4AC"
+
+# Also blacklist permanently on kick (manual by default).
+ban_on_kick = false
+
+# WebUI debug mode: per-decision traces in the event feed (also `l4ac.exe --debug`).
+# Off by default; the switch in the WebUI header changes it live.
+debug = false
+
+[paths]
+# Blacklist enforced by the extension in ClientConnect. Empty = the extension
+# uses <game>/left4dead2/addons/Left4AntiCheat/bans.txt, which is the usual layout.
+bans_file = ""
+# One JSON line per kick.
+suspects_file = "suspects.jsonl"
+
+[reasons]
+AIM_STATISTICS = "aim statistics outlier (IQR/entropy/kurtosis)"
+AIM_COMPLEX = "aim component heuristic (sync)"
+AIM_ANALYSIS = "aim analysis outlier/rank"
+AIM_CONSTANT = "constant aim rotation"
+AIM_INVALID = "invalid aim values (pitch/distinct)"
+AIM_SMOOTH = "smoothed aim rotation"
+AIM_FACTOR = "aim factor analysis"
+AIM_BASIC = "basic aim heuristic"
+AIMBOT = "aimbot: a server-confirmed hit on a lined-up, mouse-free view"
+AIM_ML_UNUSUAL = "rotation model: unusual rotation pattern"
+AIM_ML_STRANGE = "rotation model: strange rotation pattern"
+AIM_ML_SUSPECTED = "rotation model: suspicious rotation pattern"
+ROTATION = "suspicious view angle change"
+CMD_SEQ = "usercmd sequence regression"
+CMD_RATE = "usercmd rate above tick rate"
+CMD_BURST = "oversized usercmd packets"
+CMD_FLOOD = "client command flood"
+CONN_FLOOD = "connection flood from one address"
+DUCK_DELAY = "duck delay bypass bit"
+FIRE_RATE = "fire rate above weapon limit"
+TELEPORT = "position jump between samples"

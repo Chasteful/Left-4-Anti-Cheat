@@ -1,0 +1,9 @@
+[package]
+name = "l4ac-sim"
+version = "0.0.1"
+edition = "2021"
+description = "Synthetic producer for the L4AC event ring: creates the mapping and replays captures/scenarios into it"
+publish = false
+
+[dependencies]
+l4ac = { path = "../l4ac" }

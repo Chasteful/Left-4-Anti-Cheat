@@ -1,0 +1,86 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  # Everything that does not need Visual Studio: the detector crate and the
+  # build tool itself. Fast enough to run on every push.
+  rust:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: frontend
+        working-directory: web
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm run build
+
+      - name: detector tests
+        run: cargo test --release -p l4ac
+
+      # The shared-memory event producer used by the dev loop; its tests also
+      # pin the wire format the detector reads.
+      - name: event simulator tests
+        run: cargo test --release -p l4ac-sim
+
+      # Every replay case must still report exactly what it asserts, and the
+      # capture index must be current (see `cargo run -p xtask -- verify`).
+      - name: replay cases
+        run: cargo run -p xtask -- verify
+
+  # Full release: pulls the pinned SDKs through the same task users run.
+  native:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+
+      - uses: Swatinem/rust-cache@v2
+
+      # MetaMod is built with the same C++ compiler; the runner already ships it.
+      - name: doctor
+        run: cargo run -p xtask -- doctor || true
+
+      - name: build + package
+        run: |
+          cargo run -p xtask -- deps
+          cargo run -p xtask -- package
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: l4ac-release
+          path: dist/*.zip
+          if-no-files-found: error

@@ -1,0 +1,32 @@
+# build output
+/target/
+/dist/
+/ext/l4ac_mm/dist/
+/web/dist/
+node_modules/
+
+.agent/
+
+# SDK sources pulled by `xtask deps` (pinned by configs.toml)
+/sdks/
+
+/rust/l4ac/assets/sdks
+
+
+*.log
+logs/
+suspects.jsonl
+
+# `--analyze` output written next to a capture
+manifest.txt
+debug.txt
+
+# local editor / OS noise
+.vs/
+*.user
+*.suo
+Thumbs.db
+.DS_Store
+
+compile_commands.json
+compile_flags.txt

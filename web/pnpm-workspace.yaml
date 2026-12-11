@@ -1,0 +1,8 @@
+# pnpm 9 (used by CI) refuses to treat a folder as a workspace root when this
+# file exists but has no `packages` field: `pnpm install` there dies with
+# "packages field missing or empty". The project itself is the only package.
+packages:
+  - '.'
+
+onlyBuiltDependencies:
+  - esbuild

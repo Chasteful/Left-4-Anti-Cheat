@@ -1,0 +1,9 @@
+[workspace]
+members = ["rust/l4ac", "rust/l4ac-sim", "rust/l4ac-app", "xtask"]
+resolver = "2"
+
+# Profiles live here because Cargo ignores them in non-root workspace members.
+[profile.release]
+opt-level = 3
+panic = "abort"
+strip = "symbols"

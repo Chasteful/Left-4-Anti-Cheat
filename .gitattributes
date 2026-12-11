@@ -1,0 +1,4 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+# Binary model weights: never normalize, never diff.
+*.dat binary

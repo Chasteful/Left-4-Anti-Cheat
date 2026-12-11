@@ -1,0 +1,36 @@
+# Capture index: one [section] per recording.
+# `cargo run -p xtask -- fixture index` refreshes size/sha256/lines/map.
+# Keep date/cheat/participants/expect up to date by hand.
+
+[legit]
+file = "legit.jsonl"
+cheat = "false"
+participants = "4 players"
+expect = "slot 2 window is clean; slot 1 fires 1 AIM_ML_SUSPECTED"
+lines = 8800
+size = 1267503
+sha256 = "0d175e7bcf0eedd05e3d858054fb5a38eab77402fccb707c39c5820c4cf23329"
+t_start_ms = 99817953
+t_end_ms = 99924515
+
+[plain_aimbot]
+file = "plain_aimbot.jsonl"
+cheat = "true"
+participants = "4 players"
+expect = "AIMBOT 24, ROTATION 63, total 105"
+lines = 5916
+size = 874829
+sha256 = "22f09c7dd425d3ac052b2f6203113b9e93a859ed4eb522d8e59ce3c55edaf6ba"
+t_start_ms = 99597093
+t_end_ms = 99667593
+
+[silent_aimbot]
+file = "silent_aimbot.jsonl"
+cheat = "true"
+participants = "4 players"
+expect = "AIMBOT 9, ROTATION 23, total 34"
+lines = 2798
+size = 417063
+sha256 = "16a08980a615b55accd7b4e1324a0fe65697ba45073c57c244b97022b563e8e2"
+t_start_ms = 99478031
+t_end_ms = 99510531
